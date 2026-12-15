@@ -32,6 +32,7 @@ def test_default_config_loads() -> None:
         "threshold_ratio": 0.5,
         "top_k": 3,
         "nms_iou": 0.5,
+        "motion_threshold": 0.5,
     }
 
 
