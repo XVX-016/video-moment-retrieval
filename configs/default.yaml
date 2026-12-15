@@ -8,8 +8,15 @@ nms_iou: 0.5
 motion_threshold: 0.5
 min_len: 2.0
 max_len: 30.0
-# CCTV experiment flags (baseline keeps both off).
-use_motion_gating: false
-prompt_template: null
 batch_size: 16
 cache_dir: data/cache
+# CCTV experiment flags (baseline keeps all of them off).
+use_motion_gating: false
+prompt_template: null
+use_tiling: false
+use_detector_crops: false
+detector_model: yolov8n.pt
+detector_conf: 0.25
+detector_imgsz: 320
+max_crops_per_frame: 5
+use_background_subtraction: false

@@ -8,13 +8,41 @@ from typing import Any
 
 import numpy as np
 
-from src.embed import embed_images, embed_text
+from src.embed import (
+    background_subtract,
+    detect_crops,
+    embed_images,
+    embed_text,
+    tile_image,
+)
 from src.localize import locate, smooth
 from src.motion import gate_frames
 from src.video_io import sample_frames
 
 # Config values that change the cached embeddings.
-_CACHE_CONFIG_KEYS = ("fps", "model", "use_motion_gating", "motion_threshold")
+_CACHE_CONFIG_KEYS = (
+    "fps",
+    "model",
+    "use_motion_gating",
+    "motion_threshold",
+    "use_tiling",
+    "use_detector_crops",
+    "detector_model",
+    "detector_conf",
+    "detector_imgsz",
+    "max_crops_per_frame",
+)
+
+_CACHE_FILES = {
+    "embeddings": "embeddings.npy",
+    "timestamps": "timestamps.npy",
+    "kept_indices": "kept_indices.npy",
+}
+_OPTIONAL_CACHE_FILES = {
+    "tile_embeddings": "tile_embeddings.npy",
+    "crop_embeddings": "crop_embeddings.npy",
+    "crop_frame_indices": "crop_frame_indices.npy",
+}
 
 
 def file_sha256(path: str | Path) -> str:
@@ -64,16 +92,27 @@ def _cache_dir(video_path: str, config: dict[str, Any]) -> tuple[Path, str]:
     return Path(config["cache_dir"]) / key, key
 
 
-def _load_cache(folder: Path) -> dict[str, Any] | None:
+def _required_cache_files(config: dict[str, Any]) -> list[str]:
+    """Return cache array names that must exist for this config."""
+    names = list(_CACHE_FILES)
+    if config["use_tiling"]:
+        names.append("tile_embeddings")
+    if config["use_detector_crops"]:
+        names.extend(["crop_embeddings", "crop_frame_indices"])
+    return names
+
+
+def _load_cache(folder: Path, config: dict[str, Any]) -> dict[str, Any] | None:
     """Load cached arrays, or return None when the cache does not exist."""
-    files = {
-        "embeddings": folder / "embeddings.npy",
-        "timestamps": folder / "timestamps.npy",
-        "kept_indices": folder / "kept_indices.npy",
-    }
-    if not all(path.exists() for path in files.values()):
+    paths = {**_CACHE_FILES, **_OPTIONAL_CACHE_FILES}
+    if not all((folder / paths[name]).exists() for name in _required_cache_files(config)):
         return None
-    return {name: np.load(path) for name, path in files.items()}
+    loaded: dict[str, Any] = {}
+    for name, filename in paths.items():
+        path = folder / filename
+        if path.exists():
+            loaded[name] = np.load(path)
+    return loaded
 
 
 def _save_cache(
@@ -81,9 +120,10 @@ def _save_cache(
 ) -> None:
     """Write embeddings, timestamps and kept indices to ``folder``."""
     folder.mkdir(parents=True, exist_ok=True)
-    np.save(folder / "embeddings.npy", indexed["embeddings"])
-    np.save(folder / "timestamps.npy", indexed["timestamps"])
-    np.save(folder / "kept_indices.npy", indexed["kept_indices"])
+    paths = {**_CACHE_FILES, **_OPTIONAL_CACHE_FILES}
+    for name, filename in paths.items():
+        if name in indexed:
+            np.save(folder / filename, indexed[name])
     meta = {
         "key": key,
         "video": Path(video_path).name,
@@ -92,16 +132,51 @@ def _save_cache(
     (folder / "meta.json").write_text(json.dumps(meta, indent=2))
 
 
+def _tile_embeddings(
+    frames: list[np.ndarray], config: dict[str, Any], dim: int
+) -> np.ndarray:
+    """Embed 2x2 tiles of each frame -> array (n_frames, 4, dim)."""
+    tiles = [tile for frame in frames for tile in tile_image(frame)]
+    if not tiles:
+        return np.zeros((0, 4, dim), dtype=np.float32)
+    embedded = embed_images(tiles, str(config["model"]), int(config["batch_size"]))
+    return embedded.reshape(len(frames), 4, -1)
+
+
+def _crop_embeddings(
+    frames: list[np.ndarray], config: dict[str, Any]
+) -> tuple[np.ndarray, np.ndarray]:
+    """Embed detected crops -> (crop embeddings, frame indices)."""
+    crops_per_frame = detect_crops(
+        frames,
+        str(config["detector_model"]),
+        float(config["detector_conf"]),
+        int(config["detector_imgsz"]),
+        int(config["max_crops_per_frame"]),
+    )
+    crops: list[np.ndarray] = []
+    frame_indices: list[int] = []
+    for index, frame_crops in enumerate(crops_per_frame):
+        for crop in frame_crops:
+            crops.append(crop)
+            frame_indices.append(index)
+    if not crops:
+        return np.zeros((0, 0), dtype=np.float32), np.zeros((0,), dtype=np.int64)
+    embedded = embed_images(crops, str(config["model"]), int(config["batch_size"]))
+    return embedded, np.array(frame_indices, dtype=np.int64)
+
+
 def index(video_path: str, config: dict[str, Any]) -> dict[str, Any]:
     """Sample, gate and embed a video; cache embeddings and timestamps to disk.
 
     Returns a dict with ``embeddings``, ``timestamps``, ``kept_indices``,
-    ``key``, ``cache_hit`` and ``dropped_pct``. A cache hit does no frame
+    ``key``, ``cache_hit`` and ``dropped_pct``, plus optional tile and crop
+    arrays when the matching experiment flag is on. A cache hit does no frame
     decoding and no embedding.
     """
     video_path = str(video_path)
     folder, key = _cache_dir(video_path, config)
-    cached = _load_cache(folder)
+    cached = _load_cache(folder, config)
     if cached is not None:
         cached.update({"key": key, "cache_hit": True, "dropped_pct": 0.0})
         return cached
@@ -120,11 +195,21 @@ def index(video_path: str, config: dict[str, Any]) -> dict[str, Any]:
     embeddings = embed_images(
         kept_frames, str(config["model"]), int(config["batch_size"])
     )
-    indexed = {
+    indexed: dict[str, Any] = {
         "embeddings": embeddings,
         "timestamps": timestamps,
         "kept_indices": kept_indices,
     }
+    if config["use_tiling"]:
+        indexed["tile_embeddings"] = _tile_embeddings(
+            kept_frames, config, embeddings.shape[1]
+        )
+    if config["use_detector_crops"]:
+        crop_emb, crop_indices = _crop_embeddings(kept_frames, config)
+        if crop_emb.size == 0:
+            crop_emb = np.zeros((0, embeddings.shape[1]), dtype=np.float32)
+        indexed["crop_embeddings"] = crop_emb
+        indexed["crop_frame_indices"] = crop_indices
     _save_cache(folder, indexed, video_path, key, config)
     indexed.update({"key": key, "cache_hit": False, "dropped_pct": dropped_pct})
     return indexed
@@ -133,13 +218,34 @@ def index(video_path: str, config: dict[str, Any]) -> dict[str, Any]:
 def score_curve(video_path: str, query: str, config: dict[str, Any]) -> np.ndarray:
     """Return a per-timestamp similarity array for ``query`` on ``video_path``.
 
-    Scores of kept frames are held over gated (dropped) frames.
+    Applies the enabled experiment flags (tiling, detector crops, background
+    subtraction, prompt template). Scores of kept frames are held over gated
+    (dropped) frames.
     """
     indexed = index(video_path, config)
     text_embedding = embed_text(
         query, str(config["model"]), template=config["prompt_template"]
     )
-    kept_scores = indexed["embeddings"] @ text_embedding
+    frame_embeddings = indexed["embeddings"]
+    if config["use_background_subtraction"]:
+        frame_embeddings = background_subtract(frame_embeddings)
+    kept_scores = frame_embeddings @ text_embedding
+    if config["use_tiling"]:
+        tile_embeddings = indexed["tile_embeddings"]
+        if len(tile_embeddings):
+            tile_scores = np.max(tile_embeddings @ text_embedding, axis=1)
+            kept_scores = np.maximum(kept_scores, tile_scores)
+    if config["use_detector_crops"]:
+        crop_embeddings = indexed["crop_embeddings"]
+        if len(crop_embeddings):
+            crop_scores = crop_embeddings @ text_embedding
+            frame_max = np.full(len(kept_scores), -np.inf, dtype=np.float32)
+            np.maximum.at(frame_max, indexed["crop_frame_indices"], crop_scores)
+            has_crops = np.isfinite(frame_max)
+            kept_scores = kept_scores.copy()
+            kept_scores[has_crops] = np.maximum(
+                kept_scores[has_crops], frame_max[has_crops]
+            )
     return hold_scores(
         indexed["kept_indices"], kept_scores, len(indexed["timestamps"])
     )

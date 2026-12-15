@@ -73,7 +73,7 @@ Accept: no number appears that is not in `results/`.
 - [x] Phase 3
 - [x] Phase 4
 - [x] Phase 5
-- [ ] Phase 6
+- [x] Phase 6
 - [ ] Phase 7
 - [ ] Phase 8 (optional)
 - [ ] Phase 9

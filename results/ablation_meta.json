@@ -1,0 +1,139 @@
+{
+  "timestamp_utc": "2026-12-15T10:00:28.282548+00:00",
+  "git_commit": "049d2cc",
+  "base_config": {
+    "fps": 1,
+    "model": "google/siglip-base-patch16-224",
+    "smooth_window": 5,
+    "threshold_ratio": 0.5,
+    "top_k": 3,
+    "nms_iou": 0.5,
+    "motion_threshold": 0.5,
+    "min_len": 2.0,
+    "max_len": 30.0,
+    "batch_size": 16,
+    "cache_dir": "data/cache",
+    "use_motion_gating": false,
+    "prompt_template": null,
+    "use_tiling": false,
+    "use_detector_crops": false,
+    "detector_model": "yolov8n.pt",
+    "detector_conf": 0.25,
+    "detector_imgsz": 320,
+    "max_crops_per_frame": 5,
+    "use_background_subtraction": false
+  },
+  "experiments": [
+    {
+      "name": "baseline",
+      "overrides": {}
+    },
+    {
+      "name": "E1_motion_gating",
+      "overrides": {
+        "use_motion_gating": true
+      }
+    },
+    {
+      "name": "E2_tiling",
+      "overrides": {
+        "use_tiling": true
+      }
+    },
+    {
+      "name": "E3_detector_crops",
+      "overrides": {
+        "use_detector_crops": true
+      }
+    },
+    {
+      "name": "E4_prompt_template",
+      "overrides": {
+        "prompt_template": "a CCTV frame of {query}"
+      }
+    },
+    {
+      "name": "E5_background_subtraction",
+      "overrides": {
+        "use_background_subtraction": true
+      }
+    }
+  ],
+  "selection_split": "dev",
+  "selection_metric": "dev mIoU (tie-break dev R@1@0.5)",
+  "selection_trace": [
+    {
+      "tried": "E1_motion_gating",
+      "candidate_flags": {
+        "use_motion_gating": true
+      },
+      "dev_mIoU": 0.8490025252525253,
+      "dev_R@1@0.5": 1.0,
+      "accepted": false
+    },
+    {
+      "tried": "E2_tiling",
+      "candidate_flags": {
+        "use_tiling": true
+      },
+      "dev_mIoU": 0.8810714285714287,
+      "dev_R@1@0.5": 1.0,
+      "accepted": true
+    },
+    {
+      "tried": "E3_detector_crops",
+      "candidate_flags": {
+        "use_tiling": true,
+        "use_detector_crops": true
+      },
+      "dev_mIoU": 0.8810714285714287,
+      "dev_R@1@0.5": 1.0,
+      "accepted": false
+    },
+    {
+      "tried": "E4_prompt_template",
+      "candidate_flags": {
+        "use_tiling": true,
+        "prompt_template": "a CCTV frame of {query}"
+      },
+      "dev_mIoU": 0.848466810966811,
+      "dev_R@1@0.5": 1.0,
+      "accepted": false
+    },
+    {
+      "tried": "E5_background_subtraction",
+      "candidate_flags": {
+        "use_tiling": true,
+        "use_background_subtraction": true
+      },
+      "dev_mIoU": 0.8386263736263737,
+      "dev_R@1@0.5": 1.0,
+      "accepted": false
+    }
+  ],
+  "final_flags": {
+    "use_tiling": true
+  },
+  "final_config": {
+    "fps": 1,
+    "model": "google/siglip-base-patch16-224",
+    "smooth_window": 5,
+    "threshold_ratio": 0.5,
+    "top_k": 3,
+    "nms_iou": 0.5,
+    "motion_threshold": 0.5,
+    "min_len": 2.0,
+    "max_len": 30.0,
+    "batch_size": 16,
+    "cache_dir": "data/cache",
+    "use_motion_gating": false,
+    "prompt_template": null,
+    "use_tiling": true,
+    "use_detector_crops": false,
+    "detector_model": "yolov8n.pt",
+    "detector_conf": 0.25,
+    "detector_imgsz": 320,
+    "max_crops_per_frame": 5,
+    "use_background_subtraction": false
+  }
+}

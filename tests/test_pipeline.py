@@ -24,6 +24,13 @@ def base_config(cache_dir: Path, **overrides: object) -> dict[str, object]:
         "prompt_template": None,
         "batch_size": 2,
         "cache_dir": str(cache_dir),
+        "use_tiling": False,
+        "use_detector_crops": False,
+        "detector_model": "fake-detector.pt",
+        "detector_conf": 0.25,
+        "detector_imgsz": 320,
+        "max_crops_per_frame": 5,
+        "use_background_subtraction": False,
     }
     config.update(overrides)
     return config
@@ -47,6 +54,9 @@ def test_cache_key_depends_on_hash_and_config() -> None:
     assert key != cache_key("abc", {**config, "use_motion_gating": True})
     # Settings that do not change the image embeddings keep the same key.
     assert key == cache_key("abc", {**config, "prompt_template": "x {query}"})
+    assert key == cache_key("abc", {**config, "use_background_subtraction": True})
+    assert key != cache_key("abc", {**config, "use_tiling": True})
+    assert key != cache_key("abc", {**config, "use_detector_crops": True})
 
 
 def test_hold_scores_repeats_over_dropped_frames() -> None:
@@ -113,6 +123,72 @@ def test_second_query_uses_cache_without_decoding_or_embedding(
     assert curve.shape == (2,)
     assert np.allclose(curve, 1.0)
     assert calls["text"] == 1
+
+
+def _score_config(**overrides: object) -> dict[str, object]:
+    config: dict[str, object] = {
+        "model": "fake-model",
+        "prompt_template": None,
+        "use_tiling": False,
+        "use_detector_crops": False,
+        "use_background_subtraction": False,
+    }
+    config.update(overrides)
+    return config
+
+
+def _fake_index(text_embedding: np.ndarray) -> dict[str, np.ndarray]:
+    return {
+        "embeddings": np.array([[1.0, 0.0], [0.0, 1.0]], dtype=np.float32),
+        "timestamps": np.array([0.0, 1.0], dtype=np.float32),
+        "kept_indices": np.array([0, 1], dtype=np.int64),
+    }
+
+
+def test_score_curve_tiling_takes_max(monkeypatch: pytest.MonkeyPatch) -> None:
+    indexed = _fake_index(np.zeros(2))
+    tiles = np.zeros((2, 4, 2), dtype=np.float32)
+    tiles[1, 2] = [1.0, 0.0]
+    indexed["tile_embeddings"] = tiles
+    monkeypatch.setattr(pipeline, "index", lambda video, config: indexed)
+    monkeypatch.setattr(
+        pipeline, "embed_text", lambda query, model, template=None: np.array([1.0, 0.0])
+    )
+    baseline = pipeline.score_curve("v.mp4", "q", _score_config())
+    assert np.allclose(baseline, [1.0, 0.0])
+    tiled = pipeline.score_curve("v.mp4", "q", _score_config(use_tiling=True))
+    assert np.allclose(tiled, [1.0, 1.0])
+
+
+def test_score_curve_detector_crops_takes_max(monkeypatch: pytest.MonkeyPatch) -> None:
+    indexed = _fake_index(np.zeros(2))
+    indexed["crop_embeddings"] = np.array([[1.0, 0.0]], dtype=np.float32)
+    indexed["crop_frame_indices"] = np.array([1], dtype=np.int64)
+    monkeypatch.setattr(pipeline, "index", lambda video, config: indexed)
+    monkeypatch.setattr(
+        pipeline, "embed_text", lambda query, model, template=None: np.array([1.0, 0.0])
+    )
+    crops = pipeline.score_curve("v.mp4", "q", _score_config(use_detector_crops=True))
+    assert np.allclose(crops, [1.0, 1.0])
+
+
+def test_score_curve_background_subtraction(monkeypatch: pytest.MonkeyPatch) -> None:
+    indexed = {
+        "embeddings": np.array([[1.0, 0.0], [0.0, 1.0]], dtype=np.float32),
+        "timestamps": np.array([0.0, 1.0], dtype=np.float32),
+        "kept_indices": np.array([0, 1], dtype=np.int64),
+    }
+    monkeypatch.setattr(pipeline, "index", lambda video, config: indexed)
+    monkeypatch.setattr(
+        pipeline, "embed_text", lambda query, model, template=None: np.array([1.0, 0.0])
+    )
+    plain = pipeline.score_curve("v.mp4", "q", _score_config())
+    centred = pipeline.score_curve(
+        "v.mp4", "q", _score_config(use_background_subtraction=True)
+    )
+    assert np.allclose(plain, [1.0, 0.0])
+    assert not np.allclose(plain, centred)
+    assert abs(centred[0]) <= 1.0 and abs(centred[1]) <= 1.0
 
 
 def test_motion_gating_holds_scores(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:

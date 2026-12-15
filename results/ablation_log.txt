@@ -1,0 +1,14 @@
+git commit: 049d2cc
+baseline                       dev mIoU=0.851 dev R@1@0.5=1.000 test mIoU=0.808 index=5.8s
+E1_motion_gating               dev mIoU=0.849 dev R@1@0.5=1.000 test mIoU=0.780 index=3.4s
+E2_tiling                      dev mIoU=0.881 dev R@1@0.5=1.000 test mIoU=0.804 index=22.0s
+E3_detector_crops              dev mIoU=0.846 dev R@1@0.5=1.000 test mIoU=0.808 index=8.7s
+E4_prompt_template             dev mIoU=0.836 dev R@1@0.5=1.000 test mIoU=0.805 index=5.9s
+E5_background_subtraction      dev mIoU=0.842 dev R@1@0.5=1.000 test mIoU=0.795 index=6.0s
+selection try E1_motion_gating             dev mIoU=0.849 accepted=False
+selection try E2_tiling                    dev mIoU=0.881 accepted=True
+selection try E3_detector_crops            dev mIoU=0.881 accepted=False
+selection try E4_prompt_template           dev mIoU=0.848 accepted=False
+selection try E5_background_subtraction    dev mIoU=0.839 accepted=False
+final_combination              dev mIoU=0.881 test mIoU=0.804 flags=use_tiling=True
+saved: C:\Computing\video-moment-retrieval\results\ablation.csv, C:\Computing\video-moment-retrieval\configs\final.yaml, final_predictions.json, ablation_meta.json

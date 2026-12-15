@@ -35,10 +35,17 @@ def test_default_config_loads() -> None:
         "motion_threshold": 0.5,
         "min_len": 2.0,
         "max_len": 30.0,
-        "use_motion_gating": False,
-        "prompt_template": None,
         "batch_size": 16,
         "cache_dir": "data/cache",
+        "use_motion_gating": False,
+        "prompt_template": None,
+        "use_tiling": False,
+        "use_detector_crops": False,
+        "detector_model": "yolov8n.pt",
+        "detector_conf": 0.25,
+        "detector_imgsz": 320,
+        "max_crops_per_frame": 5,
+        "use_background_subtraction": False,
     }
 
 

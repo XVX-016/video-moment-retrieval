@@ -1,13 +1,19 @@
-"""SigLIP image and text embeddings."""
+"""SigLIP image and text embeddings and image variants (tiles, crops)."""
 from __future__ import annotations
 
 from functools import lru_cache
+from pathlib import Path
 from typing import Sequence
 
 import numpy as np
 import torch
 from PIL import Image
 from transformers import SiglipModel, SiglipProcessor
+
+# COCO class ids for person, vehicles and bags.
+_CROP_CLASSES = (0, 2, 3, 5, 7, 24, 26, 28)
+# Minimum crop side length in pixels; smaller boxes are ignored.
+_MIN_CROP_SIDE = 8
 
 
 def device_and_dtype() -> tuple[torch.device, torch.dtype]:
@@ -48,6 +54,27 @@ def l2_normalise(values: np.ndarray) -> np.ndarray:
     norms = np.linalg.norm(array, axis=-1, keepdims=True)
     norms = np.where(norms > 0, norms, 1.0)
     return array / norms
+
+
+def tile_image(frame: np.ndarray) -> list[np.ndarray]:
+    """Split an RGB frame into four 2x2 quadrant tiles (E2 experiment)."""
+    height, width = frame.shape[:2]
+    mid_h, mid_w = height // 2, width // 2
+    return [
+        frame[:mid_h, :mid_w],
+        frame[:mid_h, mid_w:],
+        frame[mid_h:, :mid_w],
+        frame[mid_h:, mid_w:],
+    ]
+
+
+def background_subtract(embeddings: np.ndarray) -> np.ndarray:
+    """Subtract the element-wise median embedding and re-normalise (E5 experiment)."""
+    array = np.asarray(embeddings, dtype=np.float32)
+    if array.size == 0:
+        return array.copy()
+    median = np.median(array, axis=0, keepdims=True)
+    return l2_normalise(array - median)
 
 
 def _extract_features(output: object) -> torch.Tensor:
@@ -105,3 +132,60 @@ def embed_text(query: str, model_name: str, template: str | None = None) -> np.n
         features = _extract_features(model.get_text_features(**inputs))
     array = features.float().cpu().numpy()
     return l2_normalise(array)[0]
+
+
+@lru_cache(maxsize=2)
+def load_detector(model_name: str) -> object:
+    """Load and cache a YOLO detector for E3 crops.
+
+    If ``model_name`` is a bare file name and a copy exists in
+    ``data/cache/weights``, that copy is used to avoid a new download.
+    """
+    from ultralytics import YOLO
+
+    path = Path(model_name)
+    if not path.exists():
+        cached = Path(__file__).resolve().parent.parent / "data" / "cache" / "weights" / model_name
+        if cached.exists():
+            path = cached
+    return YOLO(str(path))
+
+
+def detect_crops(
+    frames: Sequence[np.ndarray],
+    model_name: str,
+    conf: float,
+    imgsz: int,
+    max_crops_per_frame: int,
+) -> list[list[np.ndarray]]:
+    """Return person/vehicle/bag crops (RGB) for each frame (E3 experiment)."""
+    if not frames:
+        return []
+    model = load_detector(model_name)
+    images = [Image.fromarray(frame) for frame in frames]
+    results = model.predict(
+        source=images,
+        conf=conf,
+        imgsz=imgsz,
+        classes=list(_CROP_CLASSES),
+        verbose=False,
+    )
+    crops_per_frame: list[list[np.ndarray]] = []
+    for frame, result in zip(frames, results):
+        boxes = result.boxes
+        xyxy = boxes.xyxy.cpu().numpy() if boxes is not None else np.zeros((0, 4))
+        confidences = boxes.conf.cpu().numpy() if boxes is not None else np.zeros((0,))
+        order = np.argsort(-confidences)
+        crops: list[np.ndarray] = []
+        height, width = frame.shape[:2]
+        for index in order:
+            if len(crops) >= max_crops_per_frame:
+                break
+            x1, y1, x2, y2 = (int(round(v)) for v in xyxy[index])
+            x1, y1 = max(0, x1), max(0, y1)
+            x2, y2 = min(width, x2), min(height, y2)
+            if x2 - x1 < _MIN_CROP_SIDE or y2 - y1 < _MIN_CROP_SIDE:
+                continue
+            crops.append(frame[y1:y2, x1:x2])
+        crops_per_frame.append(crops)
+    return crops_per_frame

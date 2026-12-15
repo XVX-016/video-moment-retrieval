@@ -16,6 +16,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
 from src.annotations import load_annotations  # noqa: E402
+from src.localize import locate, smooth  # noqa: E402
 from src.pipeline import index, score_curve  # noqa: E402
 
 
@@ -33,6 +34,11 @@ def main() -> int:
         "--annotations", default=str(ROOT / "data" / "annotations" / "queries.json")
     )
     parser.add_argument("--out-dir", default=str(ROOT / "results" / "plots"))
+    parser.add_argument(
+        "--predict",
+        action="store_true",
+        help="also draw the top-1 predicted segment",
+    )
     args = parser.parse_args()
 
     config = yaml.safe_load(Path(args.config).read_text())
@@ -68,6 +74,27 @@ def main() -> int:
             alpha=0.25,
             label=f"labelled {entry['start']:.0f}-{entry['end']:.0f}s",
         )
+        if args.predict:
+            predictions = locate(
+                smooth(curve, int(config["smooth_window"])),
+                fps=float(config["fps"]),
+                threshold_ratio=float(config["threshold_ratio"]),
+                top_k=int(config["top_k"]),
+                nms_iou=float(config["nms_iou"]),
+                min_len=float(config["min_len"]),
+                max_len=float(config["max_len"]),
+            )
+            if predictions:
+                pred_start, pred_end, pred_score = predictions[0]
+                ax.axvspan(
+                    pred_start,
+                    pred_end,
+                    facecolor="none",
+                    edgecolor="#d62728",
+                    linestyle="dashed",
+                    linewidth=1.8,
+                    label=f"predicted {pred_start:.0f}-{pred_end:.0f}s",
+                )
         ax.set_xlabel("Time (s)")
         ax.set_ylabel("Cosine similarity")
         ax.set_title(f"{entry['video']} [{entry['split']}] - {entry['query']}")
