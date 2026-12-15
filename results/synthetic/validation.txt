@@ -1,6 +1,0 @@
-videos: 10
-queries: 50
-dev: 20
-test: 30
-total size: 0.009 GB
-OK
