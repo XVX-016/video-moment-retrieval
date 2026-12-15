@@ -4,7 +4,7 @@ Zero-shot text-to-video-moment retrieval for CCTV footage with a pretrained SigL
 Given a video and a text query, the system returns the best-matching [start, end] segment(s),
 a trimmed clip and a score-over-time plot.
 
-See `goals.md` for phases and acceptance checks, and `rules.md` for constraints and conventions.
+See `docs/goals.md` for phases and acceptance checks, and `docs/rules.md` for constraints and conventions.
 
 ## Setup
 
@@ -18,7 +18,7 @@ pip install -r requirements.txt
 ## Layout
 
 - `src/` library code: `video_io`, `motion`, `embed`, `localize`, `metrics`, `pipeline`
-- `scripts/` entry points: `index_videos.py`, `run_eval.py`, `run_ablation.py`
+- `scripts/` entry points: `index_videos.py`, `run_eval.py`, `run_ablation.py`, `make_annotation_template.py`, `validate_annotations.py`, `make_synthetic_videos.py`
 - `configs/default.yaml` every tunable setting
 - `data/annotations/queries.json` labelled queries (dev/test split)
 - `results/` tables, plots, logs (every reported number must come from here)
@@ -28,6 +28,9 @@ pip install -r requirements.txt
 
 ```bash
 pytest -q
+python scripts/make_synthetic_videos.py      # generate demo data/raw + queries.json
+python scripts/validate_annotations.py       # check the annotation file
+python scripts/make_annotation_template.py   # skeleton from data/raw
 python scripts/index_videos.py
 python scripts/run_eval.py
 python scripts/run_ablation.py

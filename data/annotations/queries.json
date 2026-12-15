@@ -1,0 +1,352 @@
+[
+  {
+    "video": "lot_01.mp4",
+    "query": "a person in a red shirt walks across the parking lot",
+    "start": 10.0,
+    "end": 18.0,
+    "split": "dev"
+  },
+  {
+    "video": "lot_01.mp4",
+    "query": "a white car drives across the parking lot",
+    "start": 35.0,
+    "end": 43.0,
+    "split": "dev"
+  },
+  {
+    "video": "lot_01.mp4",
+    "query": "a person carrying a bag walks to the gate",
+    "start": 60.0,
+    "end": 70.0,
+    "split": "test"
+  },
+  {
+    "video": "lot_01.mp4",
+    "query": "two people walk toward each other",
+    "start": 85.0,
+    "end": 92.0,
+    "split": "test"
+  },
+  {
+    "video": "lot_01.mp4",
+    "query": "a person in a green shirt stands near the car",
+    "start": 100.0,
+    "end": 106.0,
+    "split": "test"
+  },
+  {
+    "video": "gate_01.mp4",
+    "query": "a person in a green shirt walks to the gate",
+    "start": 8.0,
+    "end": 15.0,
+    "split": "dev"
+  },
+  {
+    "video": "gate_01.mp4",
+    "query": "a person carrying a bag walks past the gate",
+    "start": 28.0,
+    "end": 36.0,
+    "split": "dev"
+  },
+  {
+    "video": "gate_01.mp4",
+    "query": "a person in a yellow shirt stands near the gate",
+    "start": 45.0,
+    "end": 52.0,
+    "split": "test"
+  },
+  {
+    "video": "gate_01.mp4",
+    "query": "a person in a red shirt walks left to right past the gate",
+    "start": 60.0,
+    "end": 68.0,
+    "split": "test"
+  },
+  {
+    "video": "gate_01.mp4",
+    "query": "a white car drives through the gate",
+    "start": 75.0,
+    "end": 83.0,
+    "split": "test"
+  },
+  {
+    "video": "street_01.mp4",
+    "query": "a black car drives down the street",
+    "start": 12.0,
+    "end": 20.0,
+    "split": "dev"
+  },
+  {
+    "video": "street_01.mp4",
+    "query": "a person in a blue shirt walks along the sidewalk",
+    "start": 40.0,
+    "end": 48.0,
+    "split": "dev"
+  },
+  {
+    "video": "street_01.mp4",
+    "query": "a person carrying a bag walks on the street",
+    "start": 65.0,
+    "end": 74.0,
+    "split": "test"
+  },
+  {
+    "video": "street_01.mp4",
+    "query": "a white truck drives left to right",
+    "start": 95.0,
+    "end": 104.0,
+    "split": "test"
+  },
+  {
+    "video": "street_01.mp4",
+    "query": "two people walk together on the sidewalk",
+    "start": 120.0,
+    "end": 128.0,
+    "split": "test"
+  },
+  {
+    "video": "warehouse_01.mp4",
+    "query": "a person in a yellow shirt walks across the warehouse floor",
+    "start": 8.0,
+    "end": 15.0,
+    "split": "dev"
+  },
+  {
+    "video": "warehouse_01.mp4",
+    "query": "a person carrying a box walks through the warehouse",
+    "start": 30.0,
+    "end": 38.0,
+    "split": "dev"
+  },
+  {
+    "video": "warehouse_01.mp4",
+    "query": "a white truck drives past the shelves",
+    "start": 50.0,
+    "end": 57.0,
+    "split": "test"
+  },
+  {
+    "video": "warehouse_01.mp4",
+    "query": "a person in a blue shirt stands near the shelves",
+    "start": 68.0,
+    "end": 75.0,
+    "split": "test"
+  },
+  {
+    "video": "warehouse_01.mp4",
+    "query": "two people walk in the warehouse",
+    "start": 85.0,
+    "end": 92.0,
+    "split": "test"
+  },
+  {
+    "video": "entrance_01.mp4",
+    "query": "a person in a green shirt walks to the entrance",
+    "start": 15.0,
+    "end": 23.0,
+    "split": "dev"
+  },
+  {
+    "video": "entrance_01.mp4",
+    "query": "a person carrying a bag walks to the entrance",
+    "start": 45.0,
+    "end": 53.0,
+    "split": "dev"
+  },
+  {
+    "video": "entrance_01.mp4",
+    "query": "a person in a red shirt walks out of the entrance",
+    "start": 80.0,
+    "end": 89.0,
+    "split": "test"
+  },
+  {
+    "video": "entrance_01.mp4",
+    "query": "two people walk toward each other near the entrance",
+    "start": 115.0,
+    "end": 124.0,
+    "split": "test"
+  },
+  {
+    "video": "entrance_01.mp4",
+    "query": "a white car drives past the entrance",
+    "start": 150.0,
+    "end": 158.0,
+    "split": "test"
+  },
+  {
+    "video": "lot_02.mp4",
+    "query": "a person in a blue shirt walks left to right in the parking lot",
+    "start": 10.0,
+    "end": 17.0,
+    "split": "dev"
+  },
+  {
+    "video": "lot_02.mp4",
+    "query": "a black car drives across the parking lot",
+    "start": 32.0,
+    "end": 40.0,
+    "split": "dev"
+  },
+  {
+    "video": "lot_02.mp4",
+    "query": "a person carrying a bag walks between the cars",
+    "start": 55.0,
+    "end": 63.0,
+    "split": "test"
+  },
+  {
+    "video": "lot_02.mp4",
+    "query": "a person in a red shirt stands near the gate",
+    "start": 75.0,
+    "end": 82.0,
+    "split": "test"
+  },
+  {
+    "video": "lot_02.mp4",
+    "query": "two people walk across the parking lot",
+    "start": 92.0,
+    "end": 100.0,
+    "split": "test"
+  },
+  {
+    "video": "street_02.mp4",
+    "query": "a person in a yellow shirt walks along the street",
+    "start": 10.0,
+    "end": 18.0,
+    "split": "dev"
+  },
+  {
+    "video": "street_02.mp4",
+    "query": "a white car drives down the street",
+    "start": 35.0,
+    "end": 43.0,
+    "split": "dev"
+  },
+  {
+    "video": "street_02.mp4",
+    "query": "a person carrying a bag walks left to right",
+    "start": 58.0,
+    "end": 67.0,
+    "split": "test"
+  },
+  {
+    "video": "street_02.mp4",
+    "query": "a person in a green shirt rides a bicycle",
+    "start": 85.0,
+    "end": 93.0,
+    "split": "test"
+  },
+  {
+    "video": "street_02.mp4",
+    "query": "a black truck drives right to left",
+    "start": 112.0,
+    "end": 120.0,
+    "split": "test"
+  },
+  {
+    "video": "corridor_01.mp4",
+    "query": "a person in a red shirt walks down the corridor",
+    "start": 8.0,
+    "end": 15.0,
+    "split": "dev"
+  },
+  {
+    "video": "corridor_01.mp4",
+    "query": "a person carrying a bag walks along the corridor",
+    "start": 25.0,
+    "end": 32.0,
+    "split": "dev"
+  },
+  {
+    "video": "corridor_01.mp4",
+    "query": "a person in a blue shirt stands in the corridor",
+    "start": 42.0,
+    "end": 49.0,
+    "split": "test"
+  },
+  {
+    "video": "corridor_01.mp4",
+    "query": "a person in a yellow shirt walks right to left",
+    "start": 58.0,
+    "end": 66.0,
+    "split": "test"
+  },
+  {
+    "video": "corridor_01.mp4",
+    "query": "two people walk toward each other in the corridor",
+    "start": 75.0,
+    "end": 82.0,
+    "split": "test"
+  },
+  {
+    "video": "gate_02.mp4",
+    "query": "a white car drives through the gate",
+    "start": 12.0,
+    "end": 20.0,
+    "split": "dev"
+  },
+  {
+    "video": "gate_02.mp4",
+    "query": "a person in a blue shirt walks to the gate",
+    "start": 38.0,
+    "end": 46.0,
+    "split": "dev"
+  },
+  {
+    "video": "gate_02.mp4",
+    "query": "a person carrying a bag stands near the gate",
+    "start": 62.0,
+    "end": 71.0,
+    "split": "test"
+  },
+  {
+    "video": "gate_02.mp4",
+    "query": "a person in a yellow shirt walks past the gate",
+    "start": 90.0,
+    "end": 98.0,
+    "split": "test"
+  },
+  {
+    "video": "gate_02.mp4",
+    "query": "two people walk past the gate",
+    "start": 120.0,
+    "end": 128.0,
+    "split": "test"
+  },
+  {
+    "video": "warehouse_02.mp4",
+    "query": "a person in a green shirt walks across the floor",
+    "start": 10.0,
+    "end": 18.0,
+    "split": "dev"
+  },
+  {
+    "video": "warehouse_02.mp4",
+    "query": "a black truck drives through the warehouse",
+    "start": 35.0,
+    "end": 43.0,
+    "split": "dev"
+  },
+  {
+    "video": "warehouse_02.mp4",
+    "query": "a person carrying a bag walks past the shelves",
+    "start": 58.0,
+    "end": 66.0,
+    "split": "test"
+  },
+  {
+    "video": "warehouse_02.mp4",
+    "query": "a person in a red shirt stands near the shelves",
+    "start": 82.0,
+    "end": 90.0,
+    "split": "test"
+  },
+  {
+    "video": "warehouse_02.mp4",
+    "query": "two people walk toward each other",
+    "start": 105.0,
+    "end": 113.0,
+    "split": "test"
+  }
+]
