@@ -20,7 +20,6 @@ from src.evaluate import (  # noqa: E402
     SPLITS,
     evaluate_entries,
     git_commit,
-    summarise,
     summarise_with_ci,
 )
 

@@ -18,7 +18,7 @@ sys.path.insert(0, str(ROOT))
 from src.annotations import load_annotations  # noqa: E402
 from src.embed import load_detector  # noqa: E402
 from src.bootstrap import paired_bootstrap  # noqa: E402
-from src.evaluate import IOU_THRESHOLDS, BOOTSTRAP_METRICS, evaluate_entries, git_commit, summarise, summarise_with_ci  # noqa: E402
+from src.evaluate import IOU_THRESHOLDS, BOOTSTRAP_METRICS, evaluate_entries, git_commit, summarise_with_ci  # noqa: E402
 from src.pipeline import index  # noqa: E402
 
 # Single-flag experiments over the baseline config.
@@ -108,15 +108,6 @@ def row_for(
     return row, records
 
 
-def is_better(candidate: dict[str, object], current: dict[str, object]) -> bool:
-    """Compare two dev metric rows: higher mIoU, then higher R@1@0.5."""
-    if candidate["mIoU"] > current["mIoU"] + 1e-9:
-        return True
-    if abs(candidate["mIoU"] - current["mIoU"]) <= 1e-9:
-        return candidate["R@1@0.5"] > current["R@1@0.5"] + 1e-9
-    return False
-
-
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--config", default=str(ROOT / "configs" / "default.yaml"))
@@ -133,7 +124,6 @@ def main() -> int:
     raw_dir = Path(args.raw_dir)
     results_dir = Path(args.results_dir)
     results_dir.mkdir(parents=True, exist_ok=True)
-    dev_entries = [entry for entry in entries if entry["split"] == "dev"]
 
     # Warm up the embedding model and detector so timing is not dominated by loads.
     from src.embed import embed_text, load_model
@@ -143,14 +133,13 @@ def main() -> int:
     load_detector(str(base_config["detector_model"]))
 
     rows: list[dict[str, object]] = []
-    single_records: list[dict[str, object]] | None = None
+    records_by_name: dict[str, list[dict[str, object]]] = {}
     print(f"git commit: {git_commit()}")
     for name, overrides in EXPERIMENTS:
         config = {**base_config, **overrides}
         row, records = row_for(name, overrides, entries, raw_dir, config)
         rows.append(row)
-        if name == "baseline":
-            single_records = records
+        records_by_name[name] = records
         print(
             f"{name:<30} dev mIoU={row['dev_mIoU']:.3f} "
             f"dev R@1@0.5={row['dev_R@1@0.5']:.3f} "
@@ -161,11 +150,10 @@ def main() -> int:
     # Adopt a flag only if its paired dev mIoU interval versus baseline excludes zero.
     selection: list[dict[str, object]] = []
     chosen: dict[str, object] = {}
-    baseline_records = single_records or []
+    baseline_records = records_by_name["baseline"]
     for name, overrides in EXPERIMENTS[1:]:
         candidate = {**overrides}
-        config = {**base_config, **candidate}
-        candidate_records = evaluate_entries(entries, raw_dir, config)
+        candidate_records = records_by_name[name]
         dev_base = [r for r in baseline_records if r["split"] == "dev"]
         dev_cand = [r for r in candidate_records if r["split"] == "dev"]
         paired = paired_bootstrap(dev_base, dev_cand)

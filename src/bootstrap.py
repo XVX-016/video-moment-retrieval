@@ -9,10 +9,8 @@ from typing import Any
 
 import numpy as np
 
-from src.evaluate import IOU_THRESHOLDS
+from src.evaluate import IOU_THRESHOLDS, BOOTSTRAP_METRICS as METRICS
 from src.metrics import mean_iou, recall_at_iou
-
-METRICS = [f"R@1@{t:.1f}" for t in IOU_THRESHOLDS] + ["mIoU"]
 N_RESAMPLES = 2000
 SEED = 42
 
