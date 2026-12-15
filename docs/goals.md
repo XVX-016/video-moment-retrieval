@@ -75,5 +75,5 @@ Accept: no number appears that is not in `results/`.
 - [x] Phase 5
 - [x] Phase 6
 - [x] Phase 7
-- [ ] Phase 8 (optional)
+- [ ] Phase 8 (optional) — skipped: GPU memory too small for BF16 Qwen2.5-VL-3B, see `results/phase8_skip.md`
 - [ ] Phase 9
