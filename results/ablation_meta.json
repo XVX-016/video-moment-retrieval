@@ -1,6 +1,6 @@
 {
-  "timestamp_utc": "2026-12-15T10:00:28.282548+00:00",
-  "git_commit": "049d2cc",
+  "timestamp_utc": "2026-12-15T16:07:46.451821+00:00",
+  "git_commit": "ee03c5c",
   "base_config": {
     "fps": 1,
     "model": "google/siglip-base-patch16-224",
@@ -67,8 +67,9 @@
       "candidate_flags": {
         "use_motion_gating": true
       },
-      "dev_mIoU": 0.8490025252525253,
-      "dev_R@1@0.5": 1.0,
+      "dev_mIoU_diff": -0.004569157245339239,
+      "dev_mIoU_diff_ci_lo": -0.01119876869732564,
+      "dev_mIoU_diff_ci_hi": 0.0,
       "accepted": false
     },
     {
@@ -76,43 +77,44 @@
       "candidate_flags": {
         "use_tiling": true
       },
-      "dev_mIoU": 0.8810714285714287,
-      "dev_R@1@0.5": 1.0,
-      "accepted": true
+      "dev_mIoU_diff": 0.01688212154288571,
+      "dev_mIoU_diff_ci_lo": -0.03602637332143496,
+      "dev_mIoU_diff_ci_hi": 0.0696061195964761,
+      "accepted": false
     },
     {
       "tried": "E3_detector_crops",
       "candidate_flags": {
-        "use_tiling": true,
         "use_detector_crops": true
       },
-      "dev_mIoU": 0.8810714285714287,
-      "dev_R@1@0.5": 1.0,
+      "dev_mIoU_diff": 0.018979269653539133,
+      "dev_mIoU_diff_ci_lo": -0.0006487511343593963,
+      "dev_mIoU_diff_ci_hi": 0.05218098436954094,
       "accepted": false
     },
     {
       "tried": "E4_prompt_template",
       "candidate_flags": {
-        "use_tiling": true,
         "prompt_template": "a CCTV frame of {query}"
       },
-      "dev_mIoU": 0.848466810966811,
-      "dev_R@1@0.5": 1.0,
+      "dev_mIoU_diff": 0.012339612176118009,
+      "dev_mIoU_diff_ci_lo": -0.022064783688985058,
+      "dev_mIoU_diff_ci_hi": 0.06036704441223634,
       "accepted": false
     },
     {
       "tried": "E5_background_subtraction",
       "candidate_flags": {
-        "use_tiling": true,
         "use_background_subtraction": true
       },
-      "dev_mIoU": 0.8386263736263737,
-      "dev_R@1@0.5": 1.0,
-      "accepted": false
+      "dev_mIoU_diff": 0.03329124592795968,
+      "dev_mIoU_diff_ci_lo": 0.002289886221652818,
+      "dev_mIoU_diff_ci_hi": 0.07654467466297644,
+      "accepted": true
     }
   ],
   "final_flags": {
-    "use_tiling": true
+    "use_background_subtraction": true
   },
   "final_config": {
     "fps": 1,
@@ -128,12 +130,12 @@
     "cache_dir": "data/cache",
     "use_motion_gating": false,
     "prompt_template": null,
-    "use_tiling": true,
+    "use_tiling": false,
     "use_detector_crops": false,
     "detector_model": "yolov8n.pt",
     "detector_conf": 0.25,
     "detector_imgsz": 320,
     "max_crops_per_frame": 5,
-    "use_background_subtraction": false
+    "use_background_subtraction": true
   }
 }

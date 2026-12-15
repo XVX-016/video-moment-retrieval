@@ -1,7 +1,7 @@
 {
   "name": "baseline",
-  "timestamp_utc": "2026-12-15T09:38:28.573308+00:00",
-  "git_commit": "68423ff",
+  "timestamp_utc": "2026-12-15T15:51:12.451911+00:00",
+  "git_commit": "ee03c5c",
   "config": {
     "fps": 1,
     "model": "google/siglip-base-patch16-224",
@@ -12,15 +12,24 @@
     "motion_threshold": 0.5,
     "min_len": 2.0,
     "max_len": 30.0,
+    "batch_size": 16,
+    "cache_dir": "data/cache",
     "use_motion_gating": false,
     "prompt_template": null,
-    "batch_size": 16,
-    "cache_dir": "data/cache"
+    "use_tiling": false,
+    "use_detector_crops": false,
+    "detector_model": "yolov8n.pt",
+    "detector_conf": 0.25,
+    "detector_imgsz": 320,
+    "max_crops_per_frame": 5,
+    "use_background_subtraction": false
   },
   "iou_thresholds": [
     0.3,
     0.5,
     0.7
   ],
-  "n_queries": 50
+  "bootstrap_resamples": 2000,
+  "bootstrap_seed": 42,
+  "n_queries": 94
 }

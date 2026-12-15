@@ -11,10 +11,10 @@ batch_size: 16
 cache_dir: data/cache
 use_motion_gating: false
 prompt_template: null
-use_tiling: true
+use_tiling: false
 use_detector_crops: false
 detector_model: yolov8n.pt
 detector_conf: 0.25
 detector_imgsz: 320
 max_crops_per_frame: 5
-use_background_subtraction: false
+use_background_subtraction: true

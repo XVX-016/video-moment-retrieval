@@ -15,11 +15,13 @@ sys.path.insert(0, str(ROOT))
 
 from src.annotations import load_annotations  # noqa: E402
 from src.evaluate import (  # noqa: E402
+    BOOTSTRAP_METRICS,
     IOU_THRESHOLDS,
     SPLITS,
     evaluate_entries,
     git_commit,
     summarise,
+    summarise_with_ci,
 )
 
 
@@ -38,7 +40,7 @@ def write_outputs(
 
     fieldnames = ["split", "n_queries"] + [
         f"R@1@{threshold:.1f}" for threshold in IOU_THRESHOLDS
-    ] + ["mIoU"]
+    ] + ["mIoU"] + [f"{m}_ci_lo" for m in BOOTSTRAP_METRICS] + [f"{m}_ci_hi" for m in BOOTSTRAP_METRICS]
     with csv_path.open("w", newline="", encoding="utf-8") as handle:
         writer = csv.DictWriter(handle, fieldnames=fieldnames)
         writer.writeheader()
@@ -58,6 +60,8 @@ def write_outputs(
         "git_commit": git_commit(),
         "config": config,
         "iou_thresholds": list(IOU_THRESHOLDS),
+        "bootstrap_resamples": 2000,
+        "bootstrap_seed": 42,
         "n_queries": len(records),
     }
     meta_path.write_text(json.dumps(meta, indent=2) + "\n", encoding="utf-8")
@@ -78,7 +82,7 @@ def main() -> int:
     config = yaml.safe_load(Path(args.config).read_text())
     entries = load_annotations(args.annotations)
     records = evaluate_entries(entries, Path(args.raw_dir), config)
-    rows = [summarise(records, split) for split in SPLITS]
+    rows = [summarise_with_ci(records, split) for split in SPLITS]
     csv_path, predictions_path, meta_path = write_outputs(
         args.name, records, rows, config, Path(args.results_dir)
     )

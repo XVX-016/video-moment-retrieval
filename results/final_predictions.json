@@ -1,1601 +1,3004 @@
 [
   {
-    "video": "lot_01.mp4",
-    "query": "a person in a red shirt walks across the parking lot",
-    "split": "dev",
+    "video": "Arrest048_x264.mp4",
+    "query": "A man in police uniform grabbed the man in red, the man in black pulled the man in police uniform, and another man in police uniform pulled the man in black away.",
+    "split": "test",
     "ground_truth": [
-      10.0,
-      18.0
-    ],
-    "prediction": [
-      11.0,
-      18.0
-    ],
-    "score": 0.1581786423921585,
-    "iou": 0.875,
-    "top_k": [
-      [
-        11.0,
-        18.0,
-        0.1581786423921585
-      ],
-      [
-        101.0,
-        106.0,
-        0.11418310552835464
-      ],
-      [
-        86.0,
-        92.0,
-        0.11285337060689926
-      ]
-    ]
-  },
-  {
-    "video": "lot_01.mp4",
-    "query": "a white car drives across the parking lot",
-    "split": "dev",
-    "ground_truth": [
-      35.0,
+      38.4,
       43.0
     ],
     "prediction": [
-      36.0,
-      43.0
+      98.0,
+      115.0
     ],
-    "score": 0.14258870482444763,
-    "iou": 0.875,
-    "top_k": [
-      [
-        36.0,
-        43.0,
-        0.14258870482444763
-      ],
-      [
-        34.0,
-        36.0,
-        0.09009474515914917
-      ],
-      [
-        43.0,
-        45.0,
-        0.08680158853530884
-      ]
-    ]
-  },
-  {
-    "video": "lot_01.mp4",
-    "query": "a person carrying a bag walks to the gate",
-    "split": "test",
-    "ground_truth": [
-      60.0,
-      70.0
-    ],
-    "prediction": [
-      61.0,
-      70.0
-    ],
-    "score": 0.14729900658130646,
-    "iou": 0.9,
-    "top_k": [
-      [
-        61.0,
-        70.0,
-        0.14729900658130646
-      ],
-      [
-        11.0,
-        18.0,
-        0.11800429970026016
-      ],
-      [
-        101.0,
-        106.0,
-        0.11217361688613892
-      ]
-    ]
-  },
-  {
-    "video": "lot_01.mp4",
-    "query": "two people walk toward each other",
-    "split": "test",
-    "ground_truth": [
-      85.0,
-      92.0
-    ],
-    "prediction": [
-      86.0,
-      93.0
-    ],
-    "score": 0.08379634469747543,
-    "iou": 0.75,
-    "top_k": [
-      [
-        86.0,
-        93.0,
-        0.08379634469747543
-      ],
-      [
-        12.0,
-        18.0,
-        0.06829148530960083
-      ],
-      [
-        101.0,
-        107.0,
-        0.06781944632530212
-      ]
-    ]
-  },
-  {
-    "video": "lot_01.mp4",
-    "query": "a person in a green shirt stands near the car",
-    "split": "test",
-    "ground_truth": [
-      100.0,
-      106.0
-    ],
-    "prediction": [
-      100.0,
-      107.0
-    ],
-    "score": 0.06767608225345612,
-    "iou": 0.8571428571428571,
-    "top_k": [
-      [
-        100.0,
-        107.0,
-        0.06767608225345612
-      ],
-      [
-        11.0,
-        18.0,
-        0.019719041883945465
-      ],
-      [
-        61.0,
-        70.0,
-        0.018728207796812057
-      ]
-    ]
-  },
-  {
-    "video": "gate_01.mp4",
-    "query": "a person in a green shirt walks to the gate",
-    "split": "dev",
-    "ground_truth": [
-      8.0,
-      15.0
-    ],
-    "prediction": [
-      9.0,
-      15.0
-    ],
-    "score": 0.137741357088089,
-    "iou": 0.8571428571428571,
-    "top_k": [
-      [
-        9.0,
-        15.0,
-        0.137741357088089
-      ],
-      [
-        14.0,
-        16.0,
-        0.09800264984369278
-      ],
-      [
-        7.0,
-        9.0,
-        0.09598813205957413
-      ]
-    ]
-  },
-  {
-    "video": "gate_01.mp4",
-    "query": "a person carrying a bag walks past the gate",
-    "split": "dev",
-    "ground_truth": [
-      28.0,
-      36.0
-    ],
-    "prediction": [
-      29.0,
-      36.0
-    ],
-    "score": 0.13758128881454468,
-    "iou": 0.875,
-    "top_k": [
-      [
-        29.0,
-        36.0,
-        0.13758128881454468
-      ],
-      [
-        9.0,
-        14.0,
-        0.11612817645072937
-      ],
-      [
-        61.0,
-        68.0,
-        0.11421757191419601
-      ]
-    ]
-  },
-  {
-    "video": "gate_01.mp4",
-    "query": "a person in a yellow shirt stands near the gate",
-    "split": "test",
-    "ground_truth": [
-      45.0,
-      52.0
-    ],
-    "prediction": [
-      46.0,
-      52.0
-    ],
-    "score": 0.11215544492006302,
-    "iou": 0.8571428571428571,
-    "top_k": [
-      [
-        46.0,
-        52.0,
-        0.11215544492006302
-      ],
-      [
-        9.0,
-        14.0,
-        0.07890165597200394
-      ],
-      [
-        51.0,
-        53.0,
-        0.07821773737668991
-      ]
-    ]
-  },
-  {
-    "video": "gate_01.mp4",
-    "query": "a person in a red shirt walks left to right past the gate",
-    "split": "test",
-    "ground_truth": [
-      60.0,
-      68.0
-    ],
-    "prediction": [
-      61.0,
-      68.0
-    ],
-    "score": 0.14698132872581482,
-    "iou": 0.875,
-    "top_k": [
-      [
-        61.0,
-        68.0,
-        0.14698132872581482
-      ],
-      [
-        9.0,
-        15.0,
-        0.11117614805698395
-      ],
-      [
-        29.0,
-        35.0,
-        0.10992636531591415
-      ]
-    ]
-  },
-  {
-    "video": "gate_01.mp4",
-    "query": "a white car drives through the gate",
-    "split": "test",
-    "ground_truth": [
-      75.0,
-      83.0
-    ],
-    "prediction": [
-      75.0,
-      84.0
-    ],
-    "score": 0.12850569188594818,
-    "iou": 0.8888888888888888,
-    "top_k": [
-      [
-        75.0,
-        84.0,
-        0.12850569188594818
-      ],
-      [
-        83.0,
-        85.0,
-        0.09346874803304672
-      ],
-      [
-        73.0,
-        75.0,
-        0.09060224890708923
-      ]
-    ]
-  },
-  {
-    "video": "street_01.mp4",
-    "query": "a black car drives down the street",
-    "split": "dev",
-    "ground_truth": [
-      12.0,
-      20.0
-    ],
-    "prediction": [
-      12.0,
-      21.0
-    ],
-    "score": 0.1225842535495758,
-    "iou": 0.8888888888888888,
-    "top_k": [
-      [
-        12.0,
-        21.0,
-        0.1225842535495758
-      ],
-      [
-        96.0,
-        105.0,
-        0.09948177635669708
-      ],
-      [
-        10.0,
-        12.0,
-        0.08196564763784409
-      ]
-    ]
-  },
-  {
-    "video": "street_01.mp4",
-    "query": "a person in a blue shirt walks along the sidewalk",
-    "split": "dev",
-    "ground_truth": [
-      40.0,
-      48.0
-    ],
-    "prediction": [
-      40.0,
-      49.0
-    ],
-    "score": 0.08178379386663437,
-    "iou": 0.8888888888888888,
-    "top_k": [
-      [
-        40.0,
-        49.0,
-        0.08178379386663437
-      ],
-      [
-        65.0,
-        74.0,
-        0.045199356973171234
-      ],
-      [
-        48.0,
-        50.0,
-        0.03163633495569229
-      ]
-    ]
-  },
-  {
-    "video": "street_01.mp4",
-    "query": "a person carrying a bag walks on the street",
-    "split": "test",
-    "ground_truth": [
-      65.0,
-      74.0
-    ],
-    "prediction": [
-      65.0,
-      75.0
-    ],
-    "score": 0.08660879731178284,
-    "iou": 0.9,
-    "top_k": [
-      [
-        65.0,
-        75.0,
-        0.08660879731178284
-      ],
-      [
-        41.0,
-        48.0,
-        0.06342767924070358
-      ],
-      [
-        74.0,
-        76.0,
-        0.045893121510744095
-      ]
-    ]
-  },
-  {
-    "video": "street_01.mp4",
-    "query": "a white truck drives left to right",
-    "split": "test",
-    "ground_truth": [
-      95.0,
-      104.0
-    ],
-    "prediction": [
-      95.0,
-      105.0
-    ],
-    "score": 0.1293289214372635,
-    "iou": 0.9,
-    "top_k": [
-      [
-        95.0,
-        105.0,
-        0.1293289214372635
-      ],
-      [
-        13.0,
-        21.0,
-        0.10319586098194122
-      ],
-      [
-        104.0,
-        106.0,
-        0.08612619340419769
-      ]
-    ]
-  },
-  {
-    "video": "street_01.mp4",
-    "query": "two people walk together on the sidewalk",
-    "split": "test",
-    "ground_truth": [
-      120.0,
-      128.0
-    ],
-    "prediction": [
-      120.0,
-      129.0
-    ],
-    "score": 0.0909162387251854,
-    "iou": 0.8888888888888888,
-    "top_k": [
-      [
-        120.0,
-        129.0,
-        0.0909162387251854
-      ],
-      [
-        118.0,
-        120.0,
-        0.050447843968868256
-      ],
-      [
-        66.0,
-        74.0,
-        0.04961259663105011
-      ]
-    ]
-  },
-  {
-    "video": "warehouse_01.mp4",
-    "query": "a person in a yellow shirt walks across the warehouse floor",
-    "split": "dev",
-    "ground_truth": [
-      8.0,
-      15.0
-    ],
-    "prediction": [
-      9.0,
-      16.0
-    ],
-    "score": 0.128136545419693,
-    "iou": 0.75,
-    "top_k": [
-      [
-        9.0,
-        16.0,
-        0.128136545419693
-      ],
-      [
-        31.0,
-        39.0,
-        0.10674409568309784
-      ],
-      [
-        7.0,
-        9.0,
-        0.10307648777961731
-      ]
-    ]
-  },
-  {
-    "video": "warehouse_01.mp4",
-    "query": "a person carrying a box walks through the warehouse",
-    "split": "dev",
-    "ground_truth": [
-      30.0,
-      38.0
-    ],
-    "prediction": [
-      31.0,
-      39.0
-    ],
-    "score": 0.10122300684452057,
-    "iou": 0.7777777777777778,
-    "top_k": [
-      [
-        31.0,
-        39.0,
-        0.10122300684452057
-      ],
-      [
-        29.0,
-        31.0,
-        0.07537607848644257
-      ],
-      [
-        69.0,
-        75.0,
-        0.07108414173126221
-      ]
-    ]
-  },
-  {
-    "video": "warehouse_01.mp4",
-    "query": "a white truck drives past the shelves",
-    "split": "test",
-    "ground_truth": [
-      50.0,
-      57.0
-    ],
-    "prediction": [
-      50.0,
-      58.0
-    ],
-    "score": 0.11767424643039703,
-    "iou": 0.875,
-    "top_k": [
-      [
-        50.0,
-        58.0,
-        0.11767424643039703
-      ],
-      [
-        58.0,
-        60.0,
-        0.0686493068933487
-      ],
-      [
-        48.0,
-        50.0,
-        0.06601393967866898
-      ]
-    ]
-  },
-  {
-    "video": "warehouse_01.mp4",
-    "query": "a person in a blue shirt stands near the shelves",
-    "split": "test",
-    "ground_truth": [
-      68.0,
-      75.0
-    ],
-    "prediction": [
-      69.0,
-      76.0
-    ],
-    "score": 0.05112509801983833,
-    "iou": 0.75,
-    "top_k": [
-      [
-        69.0,
-        76.0,
-        0.05112509801983833
-      ],
-      [
-        31.0,
-        38.0,
-        0.021051496267318726
-      ],
-      [
-        67.0,
-        69.0,
-        0.015816794708371162
-      ]
-    ]
-  },
-  {
-    "video": "warehouse_01.mp4",
-    "query": "two people walk in the warehouse",
-    "split": "test",
-    "ground_truth": [
-      85.0,
-      92.0
-    ],
-    "prediction": [
-      86.0,
-      93.0
-    ],
-    "score": 0.08167751878499985,
-    "iou": 0.75,
-    "top_k": [
-      [
-        86.0,
-        93.0,
-        0.08167751878499985
-      ],
-      [
-        31.0,
-        38.0,
-        0.07267577201128006
-      ],
-      [
-        84.0,
-        86.0,
-        0.06452521681785583
-      ]
-    ]
-  },
-  {
-    "video": "entrance_01.mp4",
-    "query": "a person in a green shirt walks to the entrance",
-    "split": "dev",
-    "ground_truth": [
-      15.0,
-      23.0
-    ],
-    "prediction": [
-      16.0,
-      24.0
-    ],
-    "score": 0.11484073102474213,
-    "iou": 0.7777777777777778,
-    "top_k": [
-      [
-        16.0,
-        24.0,
-        0.11484073102474213
-      ],
-      [
-        46.0,
-        53.0,
-        0.08264065533876419
-      ],
-      [
-        14.0,
-        16.0,
-        0.07439181953668594
-      ]
-    ]
-  },
-  {
-    "video": "entrance_01.mp4",
-    "query": "a person carrying a bag walks to the entrance",
-    "split": "dev",
-    "ground_truth": [
-      45.0,
-      53.0
-    ],
-    "prediction": [
-      45.0,
-      53.0
-    ],
-    "score": 0.12749655544757843,
-    "iou": 1.0,
-    "top_k": [
-      [
-        45.0,
-        53.0,
-        0.12749655544757843
-      ],
-      [
-        82.0,
-        89.0,
-        0.09463902562856674
-      ],
-      [
-        52.0,
-        54.0,
-        0.09268961101770401
-      ]
-    ]
-  },
-  {
-    "video": "entrance_01.mp4",
-    "query": "a person in a red shirt walks out of the entrance",
-    "split": "test",
-    "ground_truth": [
-      80.0,
-      89.0
-    ],
-    "prediction": [
-      80.0,
-      90.0
-    ],
-    "score": 0.13334479928016663,
-    "iou": 0.9,
-    "top_k": [
-      [
-        80.0,
-        90.0,
-        0.13334479928016663
-      ],
-      [
-        46.0,
-        53.0,
-        0.10126141458749771
-      ],
-      [
-        16.0,
-        23.0,
-        0.09263034164905548
-      ]
-    ]
-  },
-  {
-    "video": "entrance_01.mp4",
-    "query": "two people walk toward each other near the entrance",
-    "split": "test",
-    "ground_truth": [
-      115.0,
-      124.0
-    ],
-    "prediction": [
-      115.0,
-      124.0
-    ],
-    "score": 0.12749551236629486,
-    "iou": 1.0,
-    "top_k": [
-      [
-        115.0,
-        124.0,
-        0.12749551236629486
-      ],
-      [
-        45.0,
-        52.0,
-        0.09724891930818558
-      ],
-      [
-        82.0,
-        90.0,
-        0.09555897116661072
-      ]
-    ]
-  },
-  {
-    "video": "entrance_01.mp4",
-    "query": "a white car drives past the entrance",
-    "split": "test",
-    "ground_truth": [
-      150.0,
-      158.0
-    ],
-    "prediction": [
-      150.0,
-      159.0
-    ],
-    "score": 0.1135234460234642,
-    "iou": 0.8888888888888888,
-    "top_k": [
-      [
-        150.0,
-        159.0,
-        0.1135234460234642
-      ],
-      [
-        158.0,
-        160.0,
-        0.06925144791603088
-      ],
-      [
-        148.0,
-        150.0,
-        0.06731411814689636
-      ]
-    ]
-  },
-  {
-    "video": "lot_02.mp4",
-    "query": "a person in a blue shirt walks left to right in the parking lot",
-    "split": "dev",
-    "ground_truth": [
-      10.0,
-      17.0
-    ],
-    "prediction": [
-      10.0,
-      17.0
-    ],
-    "score": 0.13238182663917542,
-    "iou": 1.0,
-    "top_k": [
-      [
-        10.0,
-        17.0,
-        0.13238182663917542
-      ],
-      [
-        76.0,
-        82.0,
-        0.10964643955230713
-      ],
-      [
-        56.0,
-        63.0,
-        0.10000145435333252
-      ]
-    ]
-  },
-  {
-    "video": "lot_02.mp4",
-    "query": "a black car drives across the parking lot",
-    "split": "dev",
-    "ground_truth": [
-      32.0,
-      40.0
-    ],
-    "prediction": [
-      33.0,
-      40.0
-    ],
-    "score": 0.12781065702438354,
-    "iou": 0.875,
-    "top_k": [
-      [
-        33.0,
-        40.0,
-        0.12781065702438354
-      ],
-      [
-        39.0,
-        41.0,
-        0.07847366482019424
-      ],
-      [
-        31.0,
-        33.0,
-        0.07725825905799866
-      ]
-    ]
-  },
-  {
-    "video": "lot_02.mp4",
-    "query": "a person carrying a bag walks between the cars",
-    "split": "test",
-    "ground_truth": [
-      55.0,
-      63.0
-    ],
-    "prediction": [
-      56.0,
-      63.0
-    ],
-    "score": 0.1265476644039154,
-    "iou": 0.875,
-    "top_k": [
-      [
-        56.0,
-        63.0,
-        0.1265476644039154
-      ],
-      [
-        76.0,
-        82.0,
-        0.09836225211620331
-      ],
-      [
-        33.0,
-        40.0,
-        0.09185341000556946
-      ]
-    ]
-  },
-  {
-    "video": "lot_02.mp4",
-    "query": "a person in a red shirt stands near the gate",
-    "split": "test",
-    "ground_truth": [
-      75.0,
-      82.0
-    ],
-    "prediction": [
-      76.0,
-      83.0
-    ],
-    "score": 0.11192108690738678,
-    "iou": 0.75,
-    "top_k": [
-      [
-        76.0,
-        83.0,
-        0.11192108690738678
-      ],
-      [
-        56.0,
-        63.0,
-        0.08755914121866226
-      ],
-      [
-        11.0,
-        17.0,
-        0.06540236622095108
-      ]
-    ]
-  },
-  {
-    "video": "lot_02.mp4",
-    "query": "two people walk across the parking lot",
-    "split": "test",
-    "ground_truth": [
-      92.0,
-      100.0
-    ],
-    "prediction": [
-      93.0,
-      101.0
-    ],
-    "score": 0.1324382722377777,
-    "iou": 0.7777777777777778,
-    "top_k": [
-      [
-        93.0,
-        101.0,
-        0.1324382722377777
-      ],
-      [
-        76.0,
-        82.0,
-        0.1020563468337059
-      ],
-      [
-        56.0,
-        63.0,
-        0.10077851265668869
-      ]
-    ]
-  },
-  {
-    "video": "street_02.mp4",
-    "query": "a person in a yellow shirt walks along the street",
-    "split": "dev",
-    "ground_truth": [
-      10.0,
-      18.0
-    ],
-    "prediction": [
-      10.0,
-      19.0
-    ],
-    "score": 0.09838582575321198,
-    "iou": 0.8888888888888888,
-    "top_k": [
-      [
-        10.0,
-        19.0,
-        0.09838582575321198
-      ],
-      [
-        59.0,
-        67.0,
-        0.04937483370304108
-      ],
-      [
-        8.0,
-        10.0,
-        0.039519187062978745
-      ]
-    ]
-  },
-  {
-    "video": "street_02.mp4",
-    "query": "a white car drives down the street",
-    "split": "dev",
-    "ground_truth": [
-      35.0,
-      43.0
-    ],
-    "prediction": [
-      35.0,
-      44.0
-    ],
-    "score": 0.12314710766077042,
-    "iou": 0.8888888888888888,
-    "top_k": [
-      [
-        35.0,
-        44.0,
-        0.12314710766077042
-      ],
-      [
-        113.0,
-        121.0,
-        0.09047658741474152
-      ],
-      [
-        43.0,
-        45.0,
-        0.08025023341178894
-      ]
-    ]
-  },
-  {
-    "video": "street_02.mp4",
-    "query": "a person carrying a bag walks left to right",
-    "split": "test",
-    "ground_truth": [
-      58.0,
-      67.0
-    ],
-    "prediction": [
-      58.0,
-      68.0
-    ],
-    "score": 0.12822285294532776,
-    "iou": 0.9,
-    "top_k": [
-      [
-        58.0,
-        68.0,
-        0.12822285294532776
-      ],
-      [
-        11.0,
-        18.0,
-        0.08559057116508484
-      ],
-      [
-        56.0,
-        58.0,
-        0.07042386382818222
-      ]
-    ]
-  },
-  {
-    "video": "street_02.mp4",
-    "query": "a person in a green shirt rides a bicycle",
-    "split": "test",
-    "ground_truth": [
-      85.0,
-      93.0
-    ],
-    "prediction": [
-      85.0,
-      94.0
-    ],
-    "score": 0.1011253148317337,
-    "iou": 0.8888888888888888,
-    "top_k": [
-      [
-        85.0,
-        94.0,
-        0.1011253148317337
-      ],
-      [
-        93.0,
-        95.0,
-        0.025616168975830078
-      ],
-      [
-        83.0,
-        85.0,
-        0.025028856471180916
-      ]
-    ]
-  },
-  {
-    "video": "street_02.mp4",
-    "query": "a black truck drives right to left",
-    "split": "test",
-    "ground_truth": [
-      112.0,
-      120.0
-    ],
-    "prediction": [
-      112.0,
-      121.0
-    ],
-    "score": 0.13632634282112122,
-    "iou": 0.8888888888888888,
-    "top_k": [
-      [
-        112.0,
-        121.0,
-        0.13632634282112122
-      ],
-      [
-        35.0,
-        44.0,
-        0.11544336378574371
-      ],
-      [
-        120.0,
-        122.0,
-        0.09435534477233887
-      ]
-    ]
-  },
-  {
-    "video": "corridor_01.mp4",
-    "query": "a person in a red shirt walks down the corridor",
-    "split": "dev",
-    "ground_truth": [
-      8.0,
-      15.0
-    ],
-    "prediction": [
-      9.0,
-      15.0
-    ],
-    "score": 0.11891864240169525,
-    "iou": 0.8571428571428571,
-    "top_k": [
-      [
-        9.0,
-        15.0,
-        0.11891864240169525
-      ],
-      [
-        76.0,
-        82.0,
-        0.11400598287582397
-      ],
-      [
-        59.0,
-        66.0,
-        0.07781491428613663
-      ]
-    ]
-  },
-  {
-    "video": "corridor_01.mp4",
-    "query": "a person carrying a bag walks along the corridor",
-    "split": "dev",
-    "ground_truth": [
-      25.0,
-      32.0
-    ],
-    "prediction": [
-      26.0,
-      32.0
-    ],
-    "score": 0.10287298262119293,
-    "iou": 0.8571428571428571,
-    "top_k": [
-      [
-        26.0,
-        32.0,
-        0.10287298262119293
-      ],
-      [
-        59.0,
-        66.0,
-        0.07370364665985107
-      ],
-      [
-        76.0,
-        82.0,
-        0.06751178205013275
-      ]
-    ]
-  },
-  {
-    "video": "corridor_01.mp4",
-    "query": "a person in a blue shirt stands in the corridor",
-    "split": "test",
-    "ground_truth": [
-      42.0,
-      49.0
-    ],
-    "prediction": [
-      26.0,
-      32.0
-    ],
-    "score": 0.08768024295568466,
+    "score": 0.11005908250808716,
     "iou": 0.0,
     "top_k": [
       [
-        26.0,
-        32.0,
-        0.08768024295568466
+        98.0,
+        115.0,
+        0.11005908250808716
       ],
       [
-        76.0,
-        82.0,
-        0.07495478540658951
-      ],
-      [
-        59.0,
         66.0,
-        0.04620824009180069
+        71.0,
+        0.10736322402954102
+      ],
+      [
+        71.0,
+        95.0,
+        0.09517520666122437
       ]
     ]
   },
   {
-    "video": "corridor_01.mp4",
-    "query": "a person in a yellow shirt walks right to left",
+    "video": "Arrest048_x264.mp4",
+    "query": "The man in red was standing in the store, and a woman walked into the supermarket and pointed outside and said something.",
     "split": "test",
     "ground_truth": [
-      58.0,
-      66.0
+      4.8,
+      19.1
     ],
     "prediction": [
-      59.0,
-      66.0
+      14.0,
+      44.0
     ],
-    "score": 0.14442293345928192,
-    "iou": 0.875,
+    "score": 0.10748016834259033,
+    "iou": 0.1301020408163266,
     "top_k": [
       [
-        59.0,
-        66.0,
-        0.14442293345928192
+        14.0,
+        44.0,
+        0.10748016834259033
       ],
       [
-        65.0,
-        67.0,
-        0.08078226447105408
+        42.0,
+        48.0,
+        0.09527871757745743
+      ],
+      [
+        133.0,
+        136.0,
+        0.09193906933069229
+      ]
+    ]
+  },
+  {
+    "video": "Arrest046_x264.mp4",
+    "query": "The man in black looked down at the thing in his hand. He was wearing a pair of purple gloves. The man in black vest was standing by the wall.",
+    "split": "test",
+    "ground_truth": [
+      17.6,
+      39.0
+    ],
+    "prediction": [
+      118.0,
+      124.0
+    ],
+    "score": 0.09658898413181305,
+    "iou": 0.0,
+    "top_k": [
+      [
+        118.0,
+        124.0,
+        0.09658898413181305
+      ],
+      [
+        213.0,
+        220.0,
+        0.08354885131120682
+      ],
+      [
+        129.0,
+        134.0,
+        0.08326379209756851
+      ]
+    ]
+  },
+  {
+    "video": "Arrest046_x264.mp4",
+    "query": "A male police officer walked from the bottom of the screen to the top, talked to the person in the window and then walked away",
+    "split": "test",
+    "ground_truth": [
+      184.6,
+      202.2
+    ],
+    "prediction": [
+      17.0,
+      31.0
+    ],
+    "score": 0.06671055406332016,
+    "iou": 0.0,
+    "top_k": [
+      [
+        17.0,
+        31.0,
+        0.06671055406332016
+      ],
+      [
+        107.0,
+        115.0,
+        0.06063331663608551
+      ],
+      [
+        31.0,
+        40.0,
+        0.05522724986076355
+      ]
+    ]
+  },
+  {
+    "video": "Arrest050_x264.mp4",
+    "query": " Several cars were parked on the side of the road, and a bunch of people were doing something in a circle in front of the building.",
+    "split": "test",
+    "ground_truth": [
+      207.6,
+      236.5
+    ],
+    "prediction": [
+      189.0,
+      201.0
+    ],
+    "score": 0.1081983745098114,
+    "iou": 0.0,
+    "top_k": [
+      [
+        189.0,
+        201.0,
+        0.1081983745098114
+      ],
+      [
+        153.0,
+        172.0,
+        0.10035200417041779
+      ],
+      [
+        219.0,
+        227.0,
+        0.0802120640873909
+      ]
+    ]
+  },
+  {
+    "video": "Arrest050_x264.mp4",
+    "query": "A police car followed and parked next to the building, with its lights flashing on the roof.",
+    "split": "test",
+    "ground_truth": [
+      72.9,
+      101.3
+    ],
+    "prediction": [
+      178.0,
+      208.0
+    ],
+    "score": 0.08628391474485397,
+    "iou": 0.0,
+    "top_k": [
+      [
+        178.0,
+        208.0,
+        0.08628391474485397
+      ],
+      [
+        219.0,
+        238.0,
+        0.057068198919296265
+      ],
+      [
+        141.0,
+        150.0,
+        0.05591854453086853
+      ]
+    ]
+  },
+  {
+    "video": "Arson023_x264.mp4",
+    "query": "The man threw a fire into the car and left, and the car started to burn.",
+    "split": "test",
+    "ground_truth": [
+      40.9,
+      45.3
+    ],
+    "prediction": [
+      34.0,
+      46.0
+    ],
+    "score": 0.06694797426462173,
+    "iou": 0.36666666666666653,
+    "top_k": [
+      [
+        34.0,
+        46.0,
+        0.06694797426462173
+      ],
+      [
+        13.0,
+        16.0,
+        0.035962313413619995
+      ],
+      [
+        23.0,
+        28.0,
+        0.033343277871608734
+      ]
+    ]
+  },
+  {
+    "video": "Arson023_x264.mp4",
+    "query": "Man poured gasoline on the car, mainly on the rear and top of the car",
+    "split": "test",
+    "ground_truth": [
+      17.8,
+      36.8
+    ],
+    "prediction": [
+      34.0,
+      43.0
+    ],
+    "score": 0.09717108309268951,
+    "iou": 0.11111111111111101,
+    "top_k": [
+      [
+        34.0,
+        43.0,
+        0.09717108309268951
+      ],
+      [
+        24.0,
+        29.0,
+        0.056832753121852875
+      ],
+      [
+        14.0,
+        16.0,
+        0.045901380479335785
+      ]
+    ]
+  },
+  {
+    "video": "Arson025_x264.mp4",
+    "query": "The two people came to the car and used water cannons to put out the fire, but the fire was not extinguished.",
+    "split": "test",
+    "ground_truth": [
+      70.2,
+      80.3
+    ],
+    "prediction": [
+      51.0,
+      71.0
+    ],
+    "score": 0.0849195197224617,
+    "iou": 0.02730375426621151,
+    "top_k": [
+      [
+        51.0,
+        71.0,
+        0.0849195197224617
+      ],
+      [
+        120.0,
+        132.0,
+        0.050858739763498306
+      ],
+      [
+        71.0,
+        75.0,
+        0.035890284925699234
+      ]
+    ]
+  },
+  {
+    "video": "Arson025_x264.mp4",
+    "query": "A man ran to the driver's seat of the car next to the burning car and drove the other car away.",
+    "split": "test",
+    "ground_truth": [
+      90.1,
+      100.7
+    ],
+    "prediction": [
+      51.0,
+      74.0
+    ],
+    "score": 0.07403486967086792,
+    "iou": 0.0,
+    "top_k": [
+      [
+        51.0,
+        74.0,
+        0.07403486967086792
+      ],
+      [
+        34.0,
+        37.0,
+        0.06975312530994415
+      ],
+      [
+        114.0,
+        129.0,
+        0.05540591478347778
+      ]
+    ]
+  },
+  {
+    "video": "Arson035_x264.mp4",
+    "query": "The man on fire kept running from one end to the other, but the fire never went out.",
+    "split": "test",
+    "ground_truth": [
+      26.5,
+      42.2
+    ],
+    "prediction": [
+      23.0,
+      28.0
+    ],
+    "score": 0.09780585765838623,
+    "iou": 0.07812499999999999,
+    "top_k": [
+      [
+        23.0,
+        28.0,
+        0.09780585765838623
+      ],
+      [
+        21.0,
+        23.0,
+        0.043782442808151245
+      ],
+      [
+        27.0,
+        29.0,
+        0.04161672666668892
+      ]
+    ]
+  },
+  {
+    "video": "Arson035_x264.mp4",
+    "query": "A man in a hat came to a van and poured gasoline on the windshield",
+    "split": "test",
+    "ground_truth": [
+      10.9,
+      18.9
+    ],
+    "prediction": [
+      21.0,
+      29.0
+    ],
+    "score": 0.08718032389879227,
+    "iou": 0.0,
+    "top_k": [
+      [
+        21.0,
+        29.0,
+        0.08718032389879227
+      ],
+      [
+        10.0,
+        15.0,
+        0.05423033982515335
+      ],
+      [
+        19.0,
+        21.0,
+        0.03972863778471947
+      ]
+    ]
+  },
+  {
+    "video": "Arson024_x264.mp4",
+    "query": "A man in white poured gasoline on a man lying in the lower right corner.",
+    "split": "test",
+    "ground_truth": [
+      41.4,
+      43.5
+    ],
+    "prediction": [
+      47.0,
+      57.0
+    ],
+    "score": 0.0647910013794899,
+    "iou": 0.0,
+    "top_k": [
+      [
+        47.0,
+        57.0,
+        0.0647910013794899
       ],
       [
         57.0,
         59.0,
-        0.07458700239658356
+        0.030571509152650833
+      ],
+      [
+        38.0,
+        44.0,
+        0.02754770778119564
       ]
     ]
   },
   {
-    "video": "corridor_01.mp4",
-    "query": "two people walk toward each other in the corridor",
+    "video": "Arson024_x264.mp4",
+    "query": "The man in white lit the fire and the whole room started to burn.",
     "split": "test",
     "ground_truth": [
-      75.0,
-      82.0
+      48.5,
+      50.7
     ],
     "prediction": [
-      76.0,
-      82.0
+      48.0,
+      59.0
     ],
-    "score": 0.10541480779647827,
-    "iou": 0.8571428571428571,
+    "score": 0.08732986450195312,
+    "iou": 0.20000000000000026,
     "top_k": [
       [
-        76.0,
-        82.0,
-        0.10541480779647827
+        48.0,
+        59.0,
+        0.08732986450195312
+      ],
+      [
+        99.0,
+        105.0,
+        0.05980902537703514
       ],
       [
         59.0,
-        66.0,
-        0.07572129368782043
-      ],
-      [
-        26.0,
-        32.0,
-        0.07251770794391632
+        61.0,
+        0.04521448165178299
       ]
     ]
   },
   {
-    "video": "gate_02.mp4",
-    "query": "a white car drives through the gate",
-    "split": "dev",
-    "ground_truth": [
-      12.0,
-      20.0
-    ],
-    "prediction": [
-      12.0,
-      21.0
-    ],
-    "score": 0.12268554419279099,
-    "iou": 0.8888888888888888,
-    "top_k": [
-      [
-        12.0,
-        21.0,
-        0.12268554419279099
-      ],
-      [
-        20.0,
-        22.0,
-        0.09211212396621704
-      ],
-      [
-        10.0,
-        12.0,
-        0.0905679240822792
-      ]
-    ]
-  },
-  {
-    "video": "gate_02.mp4",
-    "query": "a person in a blue shirt walks to the gate",
-    "split": "dev",
-    "ground_truth": [
-      38.0,
-      46.0
-    ],
-    "prediction": [
-      38.0,
-      46.0
-    ],
-    "score": 0.12991297245025635,
-    "iou": 1.0,
-    "top_k": [
-      [
-        38.0,
-        46.0,
-        0.12991297245025635
-      ],
-      [
-        90.0,
-        99.0,
-        0.09350204467773438
-      ],
-      [
-        46.0,
-        48.0,
-        0.09072120487689972
-      ]
-    ]
-  },
-  {
-    "video": "gate_02.mp4",
-    "query": "a person carrying a bag stands near the gate",
+    "video": "Burglary082_x264.mp4",
+    "query": "A man in black appeared near the house on the opposite side of the road, walking around from the side of the house to the front of the house.",
     "split": "test",
     "ground_truth": [
-      62.0,
-      71.0
+      14.7,
+      23.7
     ],
     "prediction": [
-      38.0,
-      45.0
+      60.0,
+      67.0
     ],
-    "score": 0.11566701531410217,
+    "score": 0.05680764093995094,
     "iou": 0.0,
     "top_k": [
       [
-        38.0,
-        45.0,
-        0.11566701531410217
+        60.0,
+        67.0,
+        0.05680764093995094
       ],
       [
-        90.0,
-        99.0,
-        0.10977158695459366
+        17.0,
+        22.0,
+        0.04334276169538498
       ],
       [
-        121.0,
-        126.0,
-        0.10103364288806915
+        46.0,
+        50.0,
+        0.03907485678792
       ]
     ]
   },
   {
-    "video": "gate_02.mp4",
-    "query": "a person in a yellow shirt walks past the gate",
+    "video": "Burglary082_x264.mp4",
+    "query": "I saw a man in black and a man in a white T-shirt walking towards the side of the house near the car.",
     "split": "test",
     "ground_truth": [
-      90.0,
-      98.0
-    ],
-    "prediction": [
-      90.0,
-      99.0
-    ],
-    "score": 0.13190260529518127,
-    "iou": 0.8888888888888888,
-    "top_k": [
-      [
-        90.0,
-        99.0,
-        0.13190260529518127
-      ],
-      [
-        38.0,
-        45.0,
-        0.0872587189078331
-      ],
-      [
-        121.0,
-        127.0,
-        0.07722567021846771
-      ]
-    ]
-  },
-  {
-    "video": "gate_02.mp4",
-    "query": "two people walk past the gate",
-    "split": "test",
-    "ground_truth": [
-      120.0,
-      128.0
-    ],
-    "prediction": [
-      120.0,
-      128.0
-    ],
-    "score": 0.13834644854068756,
-    "iou": 1.0,
-    "top_k": [
-      [
-        120.0,
-        128.0,
-        0.13834644854068756
-      ],
-      [
-        38.0,
-        44.0,
-        0.11100918054580688
-      ],
-      [
-        90.0,
-        99.0,
-        0.10311339050531387
-      ]
-    ]
-  },
-  {
-    "video": "warehouse_02.mp4",
-    "query": "a person in a green shirt walks across the floor",
-    "split": "dev",
-    "ground_truth": [
-      10.0,
-      18.0
+      78.3,
+      92.2
     ],
     "prediction": [
       10.0,
-      18.0
+      22.0
     ],
-    "score": 0.1446799337863922,
-    "iou": 1.0,
+    "score": 0.06509338319301605,
+    "iou": 0.0,
     "top_k": [
       [
         10.0,
-        18.0,
-        0.1446799337863922
+        22.0,
+        0.06509338319301605
       ],
       [
-        18.0,
-        20.0,
-        0.0988268330693245
+        79.0,
+        93.0,
+        0.05428013205528259
       ],
       [
-        59.0,
-        66.0,
-        0.08688098937273026
+        22.0,
+        25.0,
+        0.030053159222006798
       ]
     ]
   },
   {
-    "video": "warehouse_02.mp4",
-    "query": "a black truck drives through the warehouse",
-    "split": "dev",
+    "video": "Burglary085_x264.mp4",
+    "query": "A stout African-American man wearing a blue shirt and jeans looked in at the door.",
+    "split": "test",
     "ground_truth": [
-      35.0,
-      43.0
+      1.3,
+      3.8
     ],
     "prediction": [
-      34.0,
-      44.0
+      15.0,
+      39.0
     ],
-    "score": 0.10879844427108765,
-    "iou": 0.8,
+    "score": 0.16921134293079376,
+    "iou": 0.0,
     "top_k": [
       [
+        15.0,
+        39.0,
+        0.16921134293079376
+      ],
+      [
+        0.0,
+        5.0,
+        0.15312759578227997
+      ],
+      [
+        38.0,
+        40.0,
+        0.07321472465991974
+      ]
+    ]
+  },
+  {
+    "video": "Burglary085_x264.mp4",
+    "query": "There is a white cloth-like object floating in the hand of one of them.",
+    "split": "test",
+    "ground_truth": [
+      84.2,
+      86.2
+    ],
+    "prediction": [
+      0.0,
+      5.0
+    ],
+    "score": 0.10575558990240097,
+    "iou": 0.0,
+    "top_k": [
+      [
+        0.0,
+        5.0,
+        0.10575558990240097
+      ],
+      [
+        16.0,
+        25.0,
+        0.08198367804288864
+      ],
+      [
+        25.0,
         34.0,
-        44.0,
-        0.10879844427108765
+        0.07636721432209015
+      ]
+    ]
+  },
+  {
+    "video": "Burglary073_x264.mp4",
+    "query": "The boy turned around twice in front of the door and then hid under the window and looked towards the door.",
+    "split": "test",
+    "ground_truth": [
+      41.2,
+      44.3
+    ],
+    "prediction": [
+      48.0,
+      52.0
+    ],
+    "score": 0.05178980529308319,
+    "iou": 0.0,
+    "top_k": [
+      [
+        48.0,
+        52.0,
+        0.05178980529308319
+      ],
+      [
+        63.0,
+        75.0,
+        0.036644864827394485
+      ],
+      [
+        6.0,
+        14.0,
+        0.034831441938877106
+      ]
+    ]
+  },
+  {
+    "video": "Burglary073_x264.mp4",
+    "query": "An African-American teenager wearing a dark T-shirt and light pants walked towards the room from a distance.",
+    "split": "test",
+    "ground_truth": [
+      0.8,
+      13.1
+    ],
+    "prediction": [
+      6.0,
+      15.0
+    ],
+    "score": 0.10430603474378586,
+    "iou": 0.5000000000000001,
+    "top_k": [
+      [
+        6.0,
+        15.0,
+        0.10430603474378586
+      ],
+      [
+        61.0,
+        69.0,
+        0.0854901596903801
+      ],
+      [
+        14.0,
+        16.0,
+        0.037831902503967285
+      ]
+    ]
+  },
+  {
+    "video": "Burglary067_x264.mp4",
+    "query": "The man then picked up two shoes from under the table.",
+    "split": "test",
+    "ground_truth": [
+      13.3,
+      16.1
+    ],
+    "prediction": [
+      19.0,
+      26.0
+    ],
+    "score": 0.06407906860113144,
+    "iou": 0.0,
+    "top_k": [
+      [
+        19.0,
+        26.0,
+        0.06407906860113144
+      ],
+      [
+        25.0,
+        27.0,
+        0.02871711179614067
+      ],
+      [
+        1.0,
+        4.0,
+        0.025169359520077705
+      ]
+    ]
+  },
+  {
+    "video": "Burglary067_x264.mp4",
+    "query": "The man searched under the table and on the table.",
+    "split": "test",
+    "ground_truth": [
+      10.3,
+      13.1
+    ],
+    "prediction": [
+      19.0,
+      25.0
+    ],
+    "score": 0.0750487670302391,
+    "iou": 0.0,
+    "top_k": [
+      [
+        19.0,
+        25.0,
+        0.0750487670302391
+      ],
+      [
+        25.0,
+        27.0,
+        0.028174078091979027
+      ],
+      [
+        0.0,
+        4.0,
+        0.028023263439536095
+      ]
+    ]
+  },
+  {
+    "video": "RoadAccidents126_x264.mp4",
+    "query": "The following carriages collided",
+    "split": "test",
+    "ground_truth": [
+      13.3,
+      31.4
+    ],
+    "prediction": [
+      35.0,
+      41.0
+    ],
+    "score": 0.05337744951248169,
+    "iou": 0.0,
+    "top_k": [
+      [
+        35.0,
+        41.0,
+        0.05337744951248169
+      ],
+      [
+        19.0,
+        27.0,
+        0.03531501069664955
+      ],
+      [
+        32.0,
+        35.0,
+        0.01736851967871189
+      ]
+    ]
+  },
+  {
+    "video": "RoadAccidents126_x264.mp4",
+    "query": "Train moving",
+    "split": "test",
+    "ground_truth": [
+      0.4,
+      10.3
+    ],
+    "prediction": [
+      36.0,
+      41.0
+    ],
+    "score": 0.0474531315267086,
+    "iou": 0.0,
+    "top_k": [
+      [
+        36.0,
+        41.0,
+        0.0474531315267086
+      ],
+      [
+        23.0,
+        27.0,
+        0.03539443016052246
+      ],
+      [
+        18.0,
+        21.0,
+        0.03241506963968277
+      ]
+    ]
+  },
+  {
+    "video": "RoadAccidents125_x264.mp4",
+    "query": "A black car collided with a straight black car while turning at a traffic light",
+    "split": "test",
+    "ground_truth": [
+      15.7,
+      18.7
+    ],
+    "prediction": [
+      56.0,
+      60.0
+    ],
+    "score": 0.04351870343089104,
+    "iou": 0.0,
+    "top_k": [
+      [
+        56.0,
+        60.0,
+        0.04351870343089104
+      ],
+      [
+        21.0,
+        26.0,
+        0.035182323306798935
       ],
       [
         44.0,
+        47.0,
+        0.030473601073026657
+      ]
+    ]
+  },
+  {
+    "video": "RoadAccidents125_x264.mp4",
+    "query": "A man in a black shirt and a black car passed by",
+    "split": "test",
+    "ground_truth": [
+      0.6,
+      15.7
+    ],
+    "prediction": [
+      3.0,
+      9.0
+    ],
+    "score": 0.07336091995239258,
+    "iou": 0.3973509933774834,
+    "top_k": [
+      [
+        3.0,
+        9.0,
+        0.07336091995239258
+      ],
+      [
+        27.0,
+        33.0,
+        0.050966665148735046
+      ],
+      [
+        9.0,
+        11.0,
+        0.033904507756233215
+      ]
+    ]
+  },
+  {
+    "video": "RoadAccidents132_x264.mp4",
+    "query": "When a white car turned, a motorcycle rushed over and the motorcycle driver was hit on the sidewalk.",
+    "split": "test",
+    "ground_truth": [
+      5.5,
+      15.3
+    ],
+    "prediction": [
+      41.0,
+      46.0
+    ],
+    "score": 0.03930702060461044,
+    "iou": 0.0,
+    "top_k": [
+      [
+        41.0,
         46.0,
-        0.0668315663933754
+        0.03930702060461044
+      ],
+      [
+        13.0,
+        16.0,
+        0.024492086842656136
+      ],
+      [
+        26.0,
+        28.0,
+        0.020495910197496414
+      ]
+    ]
+  },
+  {
+    "video": "RoadAccidents132_x264.mp4",
+    "query": "The driver of the white car got out of the car and walked to the sidewalk",
+    "split": "test",
+    "ground_truth": [
+      15.3,
+      30.4
+    ],
+    "prediction": [
+      21.0,
+      29.0
+    ],
+    "score": 0.07031426578760147,
+    "iou": 0.5298013245033113,
+    "top_k": [
+      [
+        21.0,
+        29.0,
+        0.07031426578760147
+      ],
+      [
+        13.0,
+        19.0,
+        0.052766360342502594
+      ],
+      [
+        40.0,
+        42.0,
+        0.03728214278817177
+      ]
+    ]
+  },
+  {
+    "video": "RoadAccidents115_x264.mp4",
+    "query": "The white car that was turning hit a motorcycle. The motorcycle was smashed and the owner of the motorcycle was hit and flew onto the road.",
+    "split": "test",
+    "ground_truth": [
+      3.0,
+      10.0
+    ],
+    "prediction": [
+      14.0,
+      22.0
+    ],
+    "score": 0.08074091374874115,
+    "iou": 0.0,
+    "top_k": [
+      [
+        14.0,
+        22.0,
+        0.08074091374874115
+      ],
+      [
+        63.0,
+        66.0,
+        0.0538286492228508
+      ],
+      [
+        48.0,
+        53.0,
+        0.047478653490543365
+      ]
+    ]
+  },
+  {
+    "video": "RoadAccidents138_x264.mp4",
+    "query": ", a mother and daughter were hit by a red car while crossing the road, and then the red car drove away",
+    "split": "test",
+    "ground_truth": [
+      0.2,
+      15.0
+    ],
+    "prediction": [
+      10.0,
+      13.0
+    ],
+    "score": 0.035199787467718124,
+    "iou": 0.2027027027027027,
+    "top_k": [
+      [
+        10.0,
+        13.0,
+        0.035199787467718124
+      ],
+      [
+        23.0,
+        25.0,
+        0.03412279859185219
+      ],
+      [
+        13.0,
+        15.0,
+        0.0164582971483469
+      ]
+    ]
+  },
+  {
+    "video": "Robbery101_x264.mp4",
+    "query": "A man wearing a black hat and blue clothes stood in front of the counter, and a clerk wearing a white apron and black hat stood behind the counter at the cashier.",
+    "split": "test",
+    "ground_truth": [
+      8.5,
+      16.6
+    ],
+    "prediction": [
+      34.0,
+      63.0
+    ],
+    "score": 0.1707727611064911,
+    "iou": 0.0,
+    "top_k": [
+      [
+        34.0,
+        63.0,
+        0.1707727611064911
+      ],
+      [
+        14.0,
+        34.0,
+        0.11033008992671967
+      ],
+      [
+        63.0,
+        71.0,
+        0.08911487460136414
+      ]
+    ]
+  },
+  {
+    "video": "Robbery101_x264.mp4",
+    "query": "The clerk wearing a white apron and a black hat clicks on the checkout display to talk to a man wearing a black hat and blue clothes.",
+    "split": "test",
+    "ground_truth": [
+      16.6,
+      39.5
+    ],
+    "prediction": [
+      28.0,
+      58.0
+    ],
+    "score": 0.1764574497938156,
+    "iou": 0.2777777777777778,
+    "top_k": [
+      [
+        28.0,
+        58.0,
+        0.1764574497938156
+      ],
+      [
+        15.0,
+        34.0,
+        0.12616968154907227
+      ],
+      [
+        72.0,
+        74.0,
+        0.05627293512225151
+      ]
+    ]
+  },
+  {
+    "video": "Robbery102_x264.mp4",
+    "query": "A man in black ran into the yard, holding a knife in his hand, and then the woman in black stood up and stepped aside.",
+    "split": "test",
+    "ground_truth": [
+      49.1,
+      51.8
+    ],
+    "prediction": [
+      37.0,
+      45.0
+    ],
+    "score": 0.13299615681171417,
+    "iou": 0.0,
+    "top_k": [
+      [
+        37.0,
+        45.0,
+        0.13299615681171417
+      ],
+      [
+        50.0,
+        57.0,
+        0.08058767020702362
+      ],
+      [
+        35.0,
+        37.0,
+        0.05617041140794754
+      ]
+    ]
+  },
+  {
+    "video": "Robbery102_x264.mp4",
+    "query": "The white gate of the yard slowly closed, and a motorcycle drove to the gate of the yard, with two people sitting on the motorcycle.",
+    "split": "test",
+    "ground_truth": [
+      26.9,
+      32.1
+    ],
+    "prediction": [
+      32.0,
+      37.0
+    ],
+    "score": 0.07311570644378662,
+    "iou": 0.00990099009901004,
+    "top_k": [
+      [
+        32.0,
+        37.0,
+        0.07311570644378662
+      ],
+      [
+        58.0,
+        61.0,
+        0.06876008957624435
+      ],
+      [
+        47.0,
+        52.0,
+        0.054024238139390945
+      ]
+    ]
+  },
+  {
+    "video": "Robbery093_x264.mp4",
+    "query": "A man entered the house, and next to him a child stood next to a chair and read a tablet.",
+    "split": "test",
+    "ground_truth": [
+      0.0,
+      4.0
+    ],
+    "prediction": [
+      22.0,
+      29.0
+    ],
+    "score": 0.04092255234718323,
+    "iou": 0.0,
+    "top_k": [
+      [
+        22.0,
+        29.0,
+        0.04092255234718323
+      ],
+      [
+        9.0,
+        14.0,
+        0.032372891902923584
+      ],
+      [
+        29.0,
+        32.0,
+        0.025585029274225235
+      ]
+    ]
+  },
+  {
+    "video": "Robbery093_x264.mp4",
+    "query": "A woman leaned on the counter, and the child looked up at the man with a tablet.",
+    "split": "test",
+    "ground_truth": [
+      8.1,
+      11.8
+    ],
+    "prediction": [
+      22.0,
+      30.0
+    ],
+    "score": 0.05205225571990013,
+    "iou": 0.0,
+    "top_k": [
+      [
+        22.0,
+        30.0,
+        0.05205225571990013
+      ],
+      [
+        11.0,
+        15.0,
+        0.04474340379238129
+      ],
+      [
+        30.0,
+        39.0,
+        0.027207225561141968
+      ]
+    ]
+  },
+  {
+    "video": "Robbery112_x264.mp4",
+    "query": "A car drove up on the road and several men got out and took away the two people behind the white car.",
+    "split": "test",
+    "ground_truth": [
+      18.9,
+      30.5
+    ],
+    "prediction": [
+      33.0,
+      36.0
+    ],
+    "score": 0.0579352043569088,
+    "iou": 0.0,
+    "top_k": [
+      [
+        33.0,
+        36.0,
+        0.0579352043569088
+      ],
+      [
+        22.0,
+        28.0,
+        0.056096743792295456
+      ],
+      [
+        0.0,
+        2.0,
+        0.04860462620854378
+      ]
+    ]
+  },
+  {
+    "video": "Robbery112_x264.mp4",
+    "query": "Several men suddenly rushed out of the door, and a naked man with a gun chased out from behind.",
+    "split": "test",
+    "ground_truth": [
+      32.8,
+      41.8
+    ],
+    "prediction": [
+      39.0,
+      46.0
+    ],
+    "score": 0.12011553347110748,
+    "iou": 0.21212121212121185,
+    "top_k": [
+      [
+        39.0,
+        46.0,
+        0.12011553347110748
+      ],
+      [
+        33.0,
+        39.0,
+        0.07063708454370499
+      ],
+      [
+        0.0,
+        2.0,
+        0.039982832968235016
+      ]
+    ]
+  },
+  {
+    "video": "Robbery085_x264.mp4",
+    "query": "Several men are in a group on the left and a group on the right.",
+    "split": "test",
+    "ground_truth": [
+      0.0,
+      6.9
+    ],
+    "prediction": [
+      1.0,
+      6.0
+    ],
+    "score": 0.10213765501976013,
+    "iou": 0.7246376811594203,
+    "top_k": [
+      [
+        1.0,
+        6.0,
+        0.10213765501976013
+      ],
+      [
+        15.0,
+        19.0,
+        0.05542488768696785
+      ],
+      [
+        0.0,
+        2.0,
+        0.04986799135804176
+      ]
+    ]
+  },
+  {
+    "video": "Robbery085_x264.mp4",
+    "query": "The man in front of the counter stepped forward and watched the two fighting.",
+    "split": "test",
+    "ground_truth": [
+      18.1,
+      29.8
+    ],
+    "prediction": [
+      13.0,
+      19.0
+    ],
+    "score": 0.06830446422100067,
+    "iou": 0.053571428571428485,
+    "top_k": [
+      [
+        13.0,
+        19.0,
+        0.06830446422100067
       ],
       [
         30.0,
         34.0,
-        0.05642785131931305
+        0.04078102484345436
+      ],
+      [
+        0.0,
+        6.0,
+        0.03644143417477608
       ]
     ]
   },
   {
-    "video": "warehouse_02.mp4",
-    "query": "a person carrying a bag walks past the shelves",
+    "video": "Shoplifting036_x264.mp4",
+    "query": "The woman in the striped skirt pulled out another black dress. The woman in the purple skirt next to her put the pile of clothes she pulled out into her skirt, picked up the child and went out.",
     "split": "test",
     "ground_truth": [
-      58.0,
-      66.0
+      98.7,
+      116.2
     ],
     "prediction": [
-      59.0,
-      67.0
+      84.0,
+      101.0
     ],
-    "score": 0.08761057257652283,
-    "iou": 0.7777777777777778,
+    "score": 0.12001562118530273,
+    "iou": 0.07142857142857133,
     "top_k": [
       [
-        59.0,
-        67.0,
-        0.08761057257652283
+        84.0,
+        101.0,
+        0.12001562118530273
       ],
       [
+        108.0,
+        122.0,
+        0.11607282608747482
+      ],
+      [
+        101.0,
+        108.0,
+        0.07902120053768158
+      ]
+    ]
+  },
+  {
+    "video": "Shoplifting038_x264.mp4",
+    "query": "The woman slipped to the side, the man followed her and looked over, then came back, and the man sat on the stool",
+    "split": "test",
+    "ground_truth": [
+      62.6,
+      74.7
+    ],
+    "prediction": [
+      10.0,
+      13.0
+    ],
+    "score": 0.03948419541120529,
+    "iou": 0.0,
+    "top_k": [
+      [
         10.0,
-        18.0,
-        0.05581558868288994
+        13.0,
+        0.03948419541120529
       ],
       [
         57.0,
-        59.0,
-        0.04892619699239731
+        78.0,
+        0.027594419196248055
+      ],
+      [
+        78.0,
+        89.0,
+        0.01905864290893078
       ]
     ]
   },
   {
-    "video": "warehouse_02.mp4",
-    "query": "a person in a red shirt stands near the shelves",
+    "video": "Shoplifting038_x264.mp4",
+    "query": "The woman handed the man something, and the man gave it to the woman after looking at it.",
     "split": "test",
     "ground_truth": [
+      75.8,
+      77.8
+    ],
+    "prediction": [
+      10.0,
+      14.0
+    ],
+    "score": 0.040265388786792755,
+    "iou": 0.0,
+    "top_k": [
+      [
+        10.0,
+        14.0,
+        0.040265388786792755
+      ],
+      [
+        59.0,
+        64.0,
+        0.020149989053606987
+      ],
+      [
+        31.0,
+        38.0,
+        0.015131596475839615
+      ]
+    ]
+  },
+  {
+    "video": "Shoplifting042_x264.mp4",
+    "query": "The man walked from the corner of the counter to the counter of the woman wearing sunglasses, pointed at the product and explained it to her, then took something to give to the woman",
+    "split": "test",
+    "ground_truth": [
+      10.0,
+      18.9
+    ],
+    "prediction": [
+      81.0,
+      88.0
+    ],
+    "score": 0.08128728717565536,
+    "iou": 0.0,
+    "top_k": [
+      [
+        81.0,
+        88.0,
+        0.08128728717565536
+      ],
+      [
+        93.0,
+        103.0,
+        0.06655776500701904
+      ],
+      [
+        41.0,
+        47.0,
+        0.057927899062633514
+      ]
+    ]
+  },
+  {
+    "video": "Shoplifting042_x264.mp4",
+    "query": "The man took something from the glass shelf, then took something from the corner and placed it in front of the woman wearing sunglasses",
+    "split": "test",
+    "ground_truth": [
+      129.9,
+      139.0
+    ],
+    "prediction": [
       82.0,
-      90.0
+      89.0
+    ],
+    "score": 0.0761197954416275,
+    "iou": 0.0,
+    "top_k": [
+      [
+        82.0,
+        89.0,
+        0.0761197954416275
+      ],
+      [
+        94.0,
+        106.0,
+        0.05456174165010452
+      ],
+      [
+        122.0,
+        127.0,
+        0.05433719605207443
+      ]
+    ]
+  },
+  {
+    "video": "Stealing078_x264.mp4",
+    "query": "The man in gray walked to the front of the red motorcycle and started to pry it, and then the lights of the motorcycle came on.",
+    "split": "test",
+    "ground_truth": [
+      38.8,
+      51.5
+    ],
+    "prediction": [
+      25.0,
+      31.0
+    ],
+    "score": 0.07365929335355759,
+    "iou": 0.0,
+    "top_k": [
+      [
+        25.0,
+        31.0,
+        0.07365929335355759
+      ],
+      [
+        53.0,
+        57.0,
+        0.03717880696058273
+      ],
+      [
+        30.0,
+        32.0,
+        0.03377402946352959
+      ]
+    ]
+  },
+  {
+    "video": "Stealing078_x264.mp4",
+    "query": "A red motorcycle is parked at the bottom of the screen",
+    "split": "test",
+    "ground_truth": [
+      0.0,
+      12.7
+    ],
+    "prediction": [
+      1.0,
+      15.0
+    ],
+    "score": 0.1041383445262909,
+    "iou": 0.7799999999999999,
+    "top_k": [
+      [
+        1.0,
+        15.0,
+        0.1041383445262909
+      ],
+      [
+        0.0,
+        2.0,
+        0.045427389442920685
+      ],
+      [
+        45.0,
+        48.0,
+        0.04488810524344444
+      ]
+    ]
+  },
+  {
+    "video": "Stealing081_x264.mp4",
+    "query": "A man ran to a gray car in the middle of three cars parked side by side. He opened the door of the gray car, closed it, turned around and ran away.",
+    "split": "test",
+    "ground_truth": [
+      10.6,
+      23.1
+    ],
+    "prediction": [
+      35.0,
+      40.0
+    ],
+    "score": 0.05694539099931717,
+    "iou": 0.0,
+    "top_k": [
+      [
+        35.0,
+        40.0,
+        0.05694539099931717
+      ],
+      [
+        33.0,
+        35.0,
+        0.02776893600821495
+      ],
+      [
+        31.0,
+        33.0,
+        0.023850297555327415
+      ]
+    ]
+  },
+  {
+    "video": "Stealing081_x264.mp4",
+    "query": "Two people walked out of the black car. A man with a beard walked to the gray car and opened the door.",
+    "split": "test",
+    "ground_truth": [
+      27.1,
+      35.8
+    ],
+    "prediction": [
+      34.0,
+      39.0
+    ],
+    "score": 0.02660856768488884,
+    "iou": 0.15126050420168044,
+    "top_k": [
+      [
+        34.0,
+        39.0,
+        0.02660856768488884
+      ],
+      [
+        18.0,
+        23.0,
+        0.025196177884936333
+      ],
+      [
+        31.0,
+        33.0,
+        0.0119240190833807
+      ]
+    ]
+  },
+  {
+    "video": "Stealing080_x264.mp4",
+    "query": "The man in white and blue who were dragged out of the car rushed to the white car and pulled out the man in gray.",
+    "split": "test",
+    "ground_truth": [
+      15.8,
+      29.0
+    ],
+    "prediction": [
+      16.0,
+      23.0
+    ],
+    "score": 0.05799874663352966,
+    "iou": 0.5303030303030303,
+    "top_k": [
+      [
+        16.0,
+        23.0,
+        0.05799874663352966
+      ],
+      [
+        31.0,
+        35.0,
+        0.04066621884703636
+      ],
+      [
+        22.0,
+        24.0,
+        0.027579208835959435
+      ]
+    ]
+  },
+  {
+    "video": "Stealing080_x264.mp4",
+    "query": "Two men in black ran to the white car parked on the roadside, opened the door and dragged out the people in the car",
+    "split": "test",
+    "ground_truth": [
+      3.0,
+      15.8
+    ],
+    "prediction": [
+      30.0,
+      36.0
+    ],
+    "score": 0.049336254596710205,
+    "iou": 0.0,
+    "top_k": [
+      [
+        30.0,
+        36.0,
+        0.049336254596710205
+      ],
+      [
+        17.0,
+        20.0,
+        0.04251372814178467
+      ],
+      [
+        20.0,
+        22.0,
+        0.024732163175940514
+      ]
+    ]
+  },
+  {
+    "video": "Vandalism036_x264.mp4",
+    "query": "A naked man walked into the store, walked to the counter, held the counter with both hands and looked around",
+    "split": "test",
+    "ground_truth": [
+      0.0,
+      8.6
+    ],
+    "prediction": [
+      3.0,
+      19.0
+    ],
+    "score": 0.1705312430858612,
+    "iou": 0.29473684210526313,
+    "top_k": [
+      [
+        3.0,
+        19.0,
+        0.1705312430858612
+      ],
+      [
+        1.0,
+        3.0,
+        0.06703688949346542
+      ],
+      [
+        18.0,
+        20.0,
+        0.05819970369338989
+      ]
+    ]
+  },
+  {
+    "video": "Vandalism036_x264.mp4",
+    "query": "The shirtless man glanced inside the counter and suddenly threw an item on the counter to the ground.",
+    "split": "test",
+    "ground_truth": [
+      14.3,
+      18.2
+    ],
+    "prediction": [
+      3.0,
+      19.0
+    ],
+    "score": 0.12973131239414215,
+    "iou": 0.2437499999999999,
+    "top_k": [
+      [
+        3.0,
+        19.0,
+        0.12973131239414215
+      ],
+      [
+        1.0,
+        3.0,
+        0.03396321088075638
+      ],
+      [
+        18.0,
+        20.0,
+        0.03019685670733452
+      ]
+    ]
+  },
+  {
+    "video": "Vandalism039_x264.mp4",
+    "query": "A man ran onto a black car parked on the roadside, stamped on it, jumped down, and ran across the road with the two runners in front of him.",
+    "split": "test",
+    "ground_truth": [
+      14.6,
+      20.9
+    ],
+    "prediction": [
+      14.0,
+      30.0
+    ],
+    "score": 0.061287738382816315,
+    "iou": 0.39375,
+    "top_k": [
+      [
+        14.0,
+        30.0,
+        0.061287738382816315
+      ],
+      [
+        12.0,
+        14.0,
+        0.001192609779536724
+      ]
+    ]
+  },
+  {
+    "video": "Vandalism039_x264.mp4",
+    "query": "The three people ran a few steps and walked away on the sidewalk.",
+    "split": "test",
+    "ground_truth": [
+      20.9,
+      29.4
+    ],
+    "prediction": [
+      12.0,
+      19.0
+    ],
+    "score": 0.07536846399307251,
+    "iou": 0.0,
+    "top_k": [
+      [
+        12.0,
+        19.0,
+        0.07536846399307251
+      ],
+      [
+        19.0,
+        21.0,
+        0.02990492805838585
+      ],
+      [
+        10.0,
+        12.0,
+        0.029192104935646057
+      ]
+    ]
+  },
+  {
+    "video": "Vandalism040_x264.mp4",
+    "query": "The man in black without the hat dropped the white object in his hand and walked to the man in black with the hat, and then the two left together",
+    "split": "test",
+    "ground_truth": [
+      6.2,
+      14.9
+    ],
+    "prediction": [
+      6.0,
+      11.0
+    ],
+    "score": 0.10342127829790115,
+    "iou": 0.5393258426966293,
+    "top_k": [
+      [
+        6.0,
+        11.0,
+        0.10342127829790115
+      ],
+      [
+        0.0,
+        6.0,
+        0.07425820827484131
+      ],
+      [
+        26.0,
+        28.0,
+        0.06788258999586105
+      ]
+    ]
+  },
+  {
+    "video": "Vandalism040_x264.mp4",
+    "query": "Two men in black wearing hats and a man in black without hats walked into the room and walked around before leaving.",
+    "split": "test",
+    "ground_truth": [
+      24.1,
+      34.0
+    ],
+    "prediction": [
+      26.0,
+      29.0
+    ],
+    "score": 0.11514177918434143,
+    "iou": 0.3030303030303031,
+    "top_k": [
+      [
+        26.0,
+        29.0,
+        0.11514177918434143
+      ],
+      [
+        2.0,
+        11.0,
+        0.09239145368337631
+      ],
+      [
+        24.0,
+        26.0,
+        0.052407123148441315
+      ]
+    ]
+  },
+  {
+    "video": "Arrest040_x264.mp4",
+    "query": " Several police officers got out of the police car and rushed to the white car.",
+    "split": "dev",
+    "ground_truth": [
+      23.4,
+      44.8
+    ],
+    "prediction": [
+      30.0,
+      45.0
+    ],
+    "score": 0.2504083514213562,
+    "iou": 0.685185185185185,
+    "top_k": [
+      [
+        30.0,
+        45.0,
+        0.2504083514213562
+      ],
+      [
+        47.0,
+        59.0,
+        0.20340615510940552
+      ],
+      [
+        45.0,
+        47.0,
+        0.10266384482383728
+      ]
+    ]
+  },
+  {
+    "video": "Arrest022_x264.mp4",
+    "query": "The man was shot and fell to the ground. One policeman kicked away the man's things and asked the woman to leave. The other two policemen pressed on the man to control him.",
+    "split": "dev",
+    "ground_truth": [
+      18.9,
+      31.8
+    ],
+    "prediction": [
+      12.0,
+      16.0
+    ],
+    "score": 0.04099401831626892,
+    "iou": 0.0,
+    "top_k": [
+      [
+        12.0,
+        16.0,
+        0.04099401831626892
+      ],
+      [
+        30.0,
+        42.0,
+        0.03949206694960594
+      ],
+      [
+        28.0,
+        30.0,
+        0.014531058259308338
+      ]
+    ]
+  },
+  {
+    "video": "Arrest022_x264.mp4",
+    "query": "A shirtless man came out of the door and walked forward with an object in his hand.",
+    "split": "dev",
+    "ground_truth": [
+      3.1,
+      15.3
+    ],
+    "prediction": [
+      2.0,
+      10.0
+    ],
+    "score": 0.11321662366390228,
+    "iou": 0.5187969924812029,
+    "top_k": [
+      [
+        2.0,
+        10.0,
+        0.11321662366390228
+      ],
+      [
+        0.0,
+        2.0,
+        0.07360412180423737
+      ],
+      [
+        10.0,
+        12.0,
+        0.05687924847006798
+      ]
+    ]
+  },
+  {
+    "video": "Arrest037_x264.mp4",
+    "query": "Two policemen and two other men came out of the door to stop the man running outside.",
+    "split": "dev",
+    "ground_truth": [
+      8.5,
+      18.1
+    ],
+    "prediction": [
+      63.0,
+      72.0
+    ],
+    "score": 0.11521419137716293,
+    "iou": 0.0,
+    "top_k": [
+      [
+        63.0,
+        72.0,
+        0.11521419137716293
+      ],
+      [
+        55.0,
+        63.0,
+        0.055858269333839417
+      ],
+      [
+        12.0,
+        14.0,
+        0.032214999198913574
+      ]
+    ]
+  },
+  {
+    "video": "Arrest037_x264.mp4",
+    "query": "The man opened the iron door to let the motorcycle out and then closed it again.",
+    "split": "dev",
+    "ground_truth": [
+      33.8,
+      42.4
+    ],
+    "prediction": [
+      24.0,
+      31.0
+    ],
+    "score": 0.10006051510572433,
+    "iou": 0.0,
+    "top_k": [
+      [
+        24.0,
+        31.0,
+        0.10006051510572433
+      ],
+      [
+        31.0,
+        35.0,
+        0.04750659316778183
+      ],
+      [
+        59.0,
+        72.0,
+        0.04466095566749573
+      ]
+    ]
+  },
+  {
+    "video": "Arson047_x264.mp4",
+    "query": "The man lit the advertisement hanging on the wall in the elevator.",
+    "split": "dev",
+    "ground_truth": [
+      14.5,
+      20.3
+    ],
+    "prediction": [
+      12.0,
+      30.0
+    ],
+    "score": 0.12261994183063507,
+    "iou": 0.32222222222222224,
+    "top_k": [
+      [
+        12.0,
+        30.0,
+        0.12261994183063507
+      ],
+      [
+        10.0,
+        12.0,
+        0.06713846325874329
+      ],
+      [
+        30.0,
+        34.0,
+        0.06598228216171265
+      ]
+    ]
+  },
+  {
+    "video": "Arson047_x264.mp4",
+    "query": "A man in blue pressed the elevator button at the elevator door",
+    "split": "dev",
+    "ground_truth": [
+      0.8,
+      7.5
+    ],
+    "prediction": [
+      8.0,
+      29.0
+    ],
+    "score": 0.09426021575927734,
+    "iou": 0.0,
+    "top_k": [
+      [
+        8.0,
+        29.0,
+        0.09426021575927734
+      ],
+      [
+        29.0,
+        31.0,
+        0.043857209384441376
+      ],
+      [
+        6.0,
+        8.0,
+        0.03583844378590584
+      ]
+    ]
+  },
+  {
+    "video": "Arson044_x264.mp4",
+    "query": "A man in black set a motorcycle parked on the roadside on fire and left",
+    "split": "dev",
+    "ground_truth": [
+      3.1,
+      10.9
+    ],
+    "prediction": [
+      13.0,
+      19.0
+    ],
+    "score": 0.15305699408054352,
+    "iou": 0.0,
+    "top_k": [
+      [
+        13.0,
+        19.0,
+        0.15305699408054352
+      ],
+      [
+        19.0,
+        21.0,
+        0.06939414143562317
+      ],
+      [
+        0.0,
+        2.0,
+        0.053640153259038925
+      ]
+    ]
+  },
+  {
+    "video": "Arson044_x264.mp4",
+    "query": "A man came over with something, put it down and then walked away",
+    "split": "dev",
+    "ground_truth": [
+      32.4,
+      38.9
+    ],
+    "prediction": [
+      0.0,
+      6.0
+    ],
+    "score": 0.03541947528719902,
+    "iou": 0.0,
+    "top_k": [
+      [
+        0.0,
+        6.0,
+        0.03541947528719902
+      ],
+      [
+        6.0,
+        17.0,
+        0.02457471750676632
+      ],
+      [
+        16.0,
+        18.0,
+        0.01035037636756897
+      ]
+    ]
+  },
+  {
+    "video": "Burglary056_x264.mp4",
+    "query": "In a crowded room, a man in a white hoodie was rummaging around at a table full of things.",
+    "split": "dev",
+    "ground_truth": [
+      1.7,
+      4.6
+    ],
+    "prediction": [
+      31.0,
+      34.0
+    ],
+    "score": 0.056976981461048126,
+    "iou": 0.0,
+    "top_k": [
+      [
+        31.0,
+        34.0,
+        0.056976981461048126
+      ],
+      [
+        12.0,
+        18.0,
+        0.049225710332393646
+      ],
+      [
+        5.0,
+        7.0,
+        0.045709725469350815
+      ]
+    ]
+  },
+  {
+    "video": "Burglary056_x264.mp4",
+    "query": "Another man wearing the same clothes came in and was looking for items on the table.",
+    "split": "dev",
+    "ground_truth": [
+      5.3,
+      11.2
+    ],
+    "prediction": [
+      15.0,
+      26.0
+    ],
+    "score": 0.06352923810482025,
+    "iou": 0.0,
+    "top_k": [
+      [
+        15.0,
+        26.0,
+        0.06352923810482025
+      ],
+      [
+        30.0,
+        34.0,
+        0.047953419387340546
+      ],
+      [
+        25.0,
+        27.0,
+        0.03360249847173691
+      ]
+    ]
+  },
+  {
+    "video": "Burglary096_x264.mp4",
+    "query": "The man in the hooded jacket ran a few steps and then returned to the door of the room, raised his hands and walked out.",
+    "split": "dev",
+    "ground_truth": [
+      193.1,
+      200.1
+    ],
+    "prediction": [
+      84.0,
+      93.0
+    ],
+    "score": 0.1296582967042923,
+    "iou": 0.0,
+    "top_k": [
+      [
+        84.0,
+        93.0,
+        0.1296582967042923
+      ],
+      [
+        170.0,
+        179.0,
+        0.12006233632564545
+      ],
+      [
+        38.0,
+        48.0,
+        0.10521137714385986
+      ]
+    ]
+  },
+  {
+    "video": "Burglary096_x264.mp4",
+    "query": "An African-American man entered the room, wearing a black and white striped hooded coat, followed by another African-American man in a black coat.",
+    "split": "dev",
+    "ground_truth": [
+      26.3,
+      30.3
+    ],
+    "prediction": [
+      38.0,
+      49.0
+    ],
+    "score": 0.16402259469032288,
+    "iou": 0.0,
+    "top_k": [
+      [
+        38.0,
+        49.0,
+        0.16402259469032288
+      ],
+      [
+        84.0,
+        89.0,
+        0.14938442409038544
+      ],
+      [
+        173.0,
+        180.0,
+        0.1451159119606018
+      ]
+    ]
+  },
+  {
+    "video": "Burglary003_x264.mp4",
+    "query": "The man took out a small cardboard box from a large cardboard box and clamped it under his arm.",
+    "split": "dev",
+    "ground_truth": [
+      10.5,
+      13.5
+    ],
+    "prediction": [
+      11.0,
+      15.0
+    ],
+    "score": 0.0520237572491169,
+    "iou": 0.5555555555555556,
+    "top_k": [
+      [
+        11.0,
+        15.0,
+        0.0520237572491169
+      ],
+      [
+        23.0,
+        32.0,
+        0.04639821499586105
+      ],
+      [
+        31.0,
+        33.0,
+        0.023769550025463104
+      ]
+    ]
+  },
+  {
+    "video": "RoadAccidents019_x264.mp4",
+    "query": "A motorcycle carrying two people hit a moving black car, and the two people on the motorcycle were knocked away.",
+    "split": "dev",
+    "ground_truth": [
+      24.3,
+      30.6
+    ],
+    "prediction": [
+      28.0,
+      44.0
+    ],
+    "score": 0.0748196467757225,
+    "iou": 0.13197969543147217,
+    "top_k": [
+      [
+        28.0,
+        44.0,
+        0.0748196467757225
+      ],
+      [
+        26.0,
+        28.0,
+        0.02221854031085968
+      ],
+      [
+        25.0,
+        27.0,
+        0.005280559416860342
+      ]
+    ]
+  },
+  {
+    "video": "RoadAccidents019_x264.mp4",
+    "query": " Pedestrians on the roadside helped two people who fell to the ground",
+    "split": "dev",
+    "ground_truth": [
+      30.6,
+      43.8
+    ],
+    "prediction": [
+      33.0,
+      42.0
+    ],
+    "score": 0.05108258128166199,
+    "iou": 0.681818181818182,
+    "top_k": [
+      [
+        33.0,
+        42.0,
+        0.05108258128166199
+      ],
+      [
+        28.0,
+        33.0,
+        0.02498469315469265
+      ],
+      [
+        42.0,
+        44.0,
+        0.021029965952038765
+      ]
+    ]
+  },
+  {
+    "video": "RoadAccidents081_x264.mp4",
+    "query": "A black car crashed into a white car and two black cars on the roadside",
+    "split": "dev",
+    "ground_truth": [
+      13.4,
+      20.7
+    ],
+    "prediction": [
+      12.0,
+      33.0
+    ],
+    "score": 0.05381562560796738,
+    "iou": 0.34761904761904755,
+    "top_k": [
+      [
+        12.0,
+        33.0,
+        0.05381562560796738
+      ],
+      [
+        8.0,
+        12.0,
+        0.02121444046497345
+      ],
+      [
+        32.0,
+        34.0,
+        0.01411018893122673
+      ]
+    ]
+  },
+  {
+    "video": "RoadAccidents074_x264.mp4",
+    "query": "After the white car drove away, the man on the motorcycle lay on the ground, and people came up to check",
+    "split": "dev",
+    "ground_truth": [
+      15.7,
+      30.5
+    ],
+    "prediction": [
+      43.0,
+      61.0
+    ],
+    "score": 0.07764464616775513,
+    "iou": 0.0,
+    "top_k": [
+      [
+        43.0,
+        61.0,
+        0.07764464616775513
+      ],
+      [
+        29.0,
+        34.0,
+        0.04476035758852959
+      ],
+      [
+        41.0,
+        43.0,
+        0.03406362980604172
+      ]
+    ]
+  },
+  {
+    "video": "RoadAccidents074_x264.mp4",
+    "query": "The white car collided with a motorcycle while turning. The owner got out of the car to check.",
+    "split": "dev",
+    "ground_truth": [
+      34.5,
+      48.4
+    ],
+    "prediction": [
+      43.0,
+      60.0
+    ],
+    "score": 0.10037868469953537,
+    "iou": 0.21176470588235288,
+    "top_k": [
+      [
+        43.0,
+        60.0,
+        0.10037868469953537
+      ],
+      [
+        41.0,
+        43.0,
+        0.05547381937503815
+      ],
+      [
+        59.0,
+        61.0,
+        0.04603227600455284
+      ]
+    ]
+  },
+  {
+    "video": "Robbery150_x264.mp4",
+    "query": "The passerby was pushed to the ground, and the two escaped on a motorcycle.",
+    "split": "dev",
+    "ground_truth": [
+      110.2,
+      119.4
+    ],
+    "prediction": [
+      115.0,
+      119.0
+    ],
+    "score": 0.06345753371715546,
+    "iou": 0.43478260869565205,
+    "top_k": [
+      [
+        115.0,
+        119.0,
+        0.06345753371715546
+      ],
+      [
+        78.0,
+        84.0,
+        0.05912524834275246
+      ],
+      [
+        59.0,
+        64.0,
+        0.049483686685562134
+      ]
+    ]
+  },
+  {
+    "video": "Robbery150_x264.mp4",
+    "query": "A man got off a motorcycle and started to argue with passers-by.",
+    "split": "dev",
+    "ground_truth": [
+      83.7,
+      108.8
+    ],
+    "prediction": [
+      78.0,
+      85.0
+    ],
+    "score": 0.055714450776576996,
+    "iou": 0.04220779220779212,
+    "top_k": [
+      [
+        78.0,
+        85.0,
+        0.055714450776576996
+      ],
+      [
+        45.0,
+        50.0,
+        0.045829348266124725
+      ],
+      [
+        115.0,
+        118.0,
+        0.036130499094724655
+      ]
+    ]
+  },
+  {
+    "video": "Robbery114_x264.mp4",
+    "query": "A man with a gun ran out and pointed the gun at the door. Suddenly the glass around him shattered and the man ran away again.",
+    "split": "dev",
+    "ground_truth": [
+      36.4,
+      46.1
+    ],
+    "prediction": [
+      52.0,
+      66.0
+    ],
+    "score": 0.08299144357442856,
+    "iou": 0.0,
+    "top_k": [
+      [
+        52.0,
+        66.0,
+        0.08299144357442856
+      ],
+      [
+        38.0,
+        44.0,
+        0.05418599396944046
+      ],
+      [
+        24.0,
+        29.0,
+        0.042459987103939056
+      ]
+    ]
+  },
+  {
+    "video": "Robbery114_x264.mp4",
+    "query": "The bustling crowd suddenly dispersed after a burst of shaking, with a few people lying on the ground.",
+    "split": "dev",
+    "ground_truth": [
+      8.3,
+      26.0
+    ],
+    "prediction": [
+      0.0,
+      23.0
+    ],
+    "score": 0.14842264354228973,
+    "iou": 0.5653846153846153,
+    "top_k": [
+      [
+        0.0,
+        23.0,
+        0.14842264354228973
+      ],
+      [
+        23.0,
+        25.0,
+        0.06395123153924942
+      ],
+      [
+        24.0,
+        26.0,
+        0.022142665460705757
+      ]
+    ]
+  },
+  {
+    "video": "Robbery024_x264.mp4",
+    "query": "A man in a white shirt was about to approach when a man wearing a white hat and holding a gun came out of the door next to him.",
+    "split": "dev",
+    "ground_truth": [
+      68.9,
+      75.1
+    ],
+    "prediction": [
+      18.0,
+      23.0
+    ],
+    "score": 0.07516992092132568,
+    "iou": 0.0,
+    "top_k": [
+      [
+        18.0,
+        23.0,
+        0.07516992092132568
+      ],
+      [
+        56.0,
+        60.0,
+        0.05883054435253143
+      ],
+      [
+        43.0,
+        45.0,
+        0.03562963381409645
+      ]
+    ]
+  },
+  {
+    "video": "Robbery024_x264.mp4",
+    "query": "There is a man in black clothes in the lower left corner of the screen holding a gun and fighting with another man",
+    "split": "dev",
+    "ground_truth": [
+      2.8,
+      26.7
+    ],
+    "prediction": [
+      19.0,
+      26.0
+    ],
+    "score": 0.07912947982549667,
+    "iou": 0.29288702928870297,
+    "top_k": [
+      [
+        19.0,
+        26.0,
+        0.07912947982549667
+      ],
+      [
+        75.0,
+        77.0,
+        0.04080414026975632
+      ],
+      [
+        40.0,
+        45.0,
+        0.036266788840293884
+      ]
+    ]
+  },
+  {
+    "video": "Robbery148_x264.mp4",
+    "query": "The man turned around to communicate with others, and another man rushed over, while a man stood watching.",
+    "split": "dev",
+    "ground_truth": [
+      15.1,
+      29.8
     ],
     "prediction": [
       83.0,
-      91.0
+      97.0
     ],
-    "score": 0.07773406058549881,
-    "iou": 0.7777777777777778,
+    "score": 0.0782182440161705,
+    "iou": 0.0,
     "top_k": [
       [
         83.0,
-        91.0,
-        0.07773406058549881
+        97.0,
+        0.0782182440161705
       ],
       [
-        11.0,
-        18.0,
-        0.03603488579392433
+        39.0,
+        58.0,
+        0.06865249574184418
       ],
       [
-        81.0,
-        83.0,
-        0.03547939285635948
+        70.0,
+        77.0,
+        0.06783033162355423
       ]
     ]
   },
   {
-    "video": "warehouse_02.mp4",
-    "query": "two people walk toward each other",
-    "split": "test",
+    "video": "Robbery148_x264.mp4",
+    "query": "Then a man appeared, five people were communicating and wandering, and a man walked away.",
+    "split": "dev",
     "ground_truth": [
-      105.0,
-      113.0
+      69.4,
+      94.0
     ],
     "prediction": [
-      106.0,
-      113.0
+      82.0,
+      95.0
     ],
-    "score": 0.10043151676654816,
-    "iou": 0.875,
+    "score": 0.06891293823719025,
+    "iou": 0.4687500000000001,
     "top_k": [
       [
-        106.0,
-        113.0,
-        0.10043151676654816
+        82.0,
+        95.0,
+        0.06891293823719025
       ],
       [
-        11.0,
-        18.0,
-        0.07101449370384216
+        42.0,
+        50.0,
+        0.06845001876354218
       ],
       [
-        113.0,
-        115.0,
-        0.06827244907617569
+        54.0,
+        67.0,
+        0.06784935295581818
+      ]
+    ]
+  },
+  {
+    "video": "Shoplifting010_x264.mp4",
+    "query": "A middle-aged woman came with dark skin and curly hair. She was wearing a white top and carrying a brown handbag. She walked straight to the shelf filled with drinks and potato chips. , took a box of potato chips from the top and looked back and forth in his hands.",
+    "split": "dev",
+    "ground_truth": [
+      0.0,
+      10.1
+    ],
+    "prediction": [
+      26.0,
+      33.0
+    ],
+    "score": 0.17129260301589966,
+    "iou": 0.0,
+    "top_k": [
+      [
+        26.0,
+        33.0,
+        0.17129260301589966
+      ],
+      [
+        24.0,
+        26.0,
+        0.08313152194023132
+      ],
+      [
+        33.0,
+        38.0,
+        0.08051996678113937
+      ]
+    ]
+  },
+  {
+    "video": "Shoplifting010_x264.mp4",
+    "query": "When the woman wearing a white top turned around, another woman came. She was also wearing a white top and was holding a schoolbag in her hand. She was taller than the woman wearing a white top. The women are shorter.",
+    "split": "dev",
+    "ground_truth": [
+      11.5,
+      20.3
+    ],
+    "prediction": [
+      26.0,
+      33.0
+    ],
+    "score": 0.13055676221847534,
+    "iou": 0.0,
+    "top_k": [
+      [
+        26.0,
+        33.0,
+        0.13055676221847534
+      ],
+      [
+        24.0,
+        26.0,
+        0.06344640254974365
+      ],
+      [
+        52.0,
+        59.0,
+        0.06215149536728859
+      ]
+    ]
+  },
+  {
+    "video": "Shoplifting048_x264.mp4",
+    "query": "Four women walked to the checkout area and queued up. The two women at the back walked behind the two men in front, and then the woman in the red skirt gave the pants in her hand to the checkout counter. woman",
+    "split": "dev",
+    "ground_truth": [
+      52.0,
+      56.1
+    ],
+    "prediction": [
+      52.0,
+      59.0
+    ],
+    "score": 0.07838838547468185,
+    "iou": 0.585714285714286,
+    "top_k": [
+      [
+        52.0,
+        59.0,
+        0.07838838547468185
+      ],
+      [
+        80.0,
+        92.0,
+        0.06576135009527206
+      ],
+      [
+        50.0,
+        52.0,
+        0.03480299189686775
+      ]
+    ]
+  },
+  {
+    "video": "Shoplifting048_x264.mp4",
+    "query": "A man in front of the counter held up a shoe to the woman inside the counter. The woman put the pants in her hand on the counter, turned and left",
+    "split": "dev",
+    "ground_truth": [
+      90.3,
+      97.7
+    ],
+    "prediction": [
+      29.0,
+      48.0
+    ],
+    "score": 0.08640530705451965,
+    "iou": 0.0,
+    "top_k": [
+      [
+        29.0,
+        48.0,
+        0.08640530705451965
+      ],
+      [
+        16.0,
+        29.0,
+        0.06878407299518585
+      ],
+      [
+        48.0,
+        55.0,
+        0.06735241413116455
+      ]
+    ]
+  },
+  {
+    "video": "Stealing028_x264.mp4",
+    "query": "A man in black with a hat got out of the black car. He faced the black car and tugged on his pants, then turned around and walked towards the yellow car.",
+    "split": "dev",
+    "ground_truth": [
+      16.0,
+      25.6
+    ],
+    "prediction": [
+      29.0,
+      42.0
+    ],
+    "score": 0.0849689170718193,
+    "iou": 0.0,
+    "top_k": [
+      [
+        29.0,
+        42.0,
+        0.0849689170718193
+      ],
+      [
+        21.0,
+        26.0,
+        0.06893189251422882
+      ],
+      [
+        42.0,
+        45.0,
+        0.03951326757669449
+      ]
+    ]
+  },
+  {
+    "video": "Stealing028_x264.mp4",
+    "query": "The man in black got out of the black car, opened the door of the yellow car, got in, and then closed the door.",
+    "split": "dev",
+    "ground_truth": [
+      36.7,
+      40.9
+    ],
+    "prediction": [
+      28.0,
+      42.0
+    ],
+    "score": 0.09700426459312439,
+    "iou": 0.2999999999999997,
+    "top_k": [
+      [
+        28.0,
+        42.0,
+        0.09700426459312439
+      ],
+      [
+        13.0,
+        28.0,
+        0.07525011897087097
+      ],
+      [
+        42.0,
+        44.0,
+        0.04143642634153366
+      ]
+    ]
+  },
+  {
+    "video": "Stealing051_x264.mp4",
+    "query": " Two men got out of the car and walked towards the black vehicle parked on the roadside and started to open the door.",
+    "split": "dev",
+    "ground_truth": [
+      22.2,
+      35.0
+    ],
+    "prediction": [
+      22.0,
+      27.0
+    ],
+    "score": 0.05719286575913429,
+    "iou": 0.3692307692307693,
+    "top_k": [
+      [
+        22.0,
+        27.0,
+        0.05719286575913429
+      ],
+      [
+        40.0,
+        49.0,
+        0.050009895116090775
+      ],
+      [
+        31.0,
+        36.0,
+        0.04614743962883949
+      ]
+    ]
+  },
+  {
+    "video": "Stealing051_x264.mp4",
+    "query": "The white car drove forward for a short distance, and the man in the car opened the trunk.",
+    "split": "dev",
+    "ground_truth": [
+      47.2,
+      59.0
+    ],
+    "prediction": [
+      31.0,
+      35.0
+    ],
+    "score": 0.051323506981134415,
+    "iou": 0.0,
+    "top_k": [
+      [
+        31.0,
+        35.0,
+        0.051323506981134415
+      ],
+      [
+        40.0,
+        46.0,
+        0.04862859472632408
+      ],
+      [
+        5.0,
+        10.0,
+        0.04246213287115097
+      ]
+    ]
+  },
+  {
+    "video": "Vandalism028_x264.mp4",
+    "query": "The man in clothes and hat walked around to the front of the black car while pouring the liquid in his hand, poured a large amount of liquid on the hood of the black car, then put away the bottle and screwed on the lid",
+    "split": "dev",
+    "ground_truth": [
+      80.5,
+      88.4
+    ],
+    "prediction": [
+      67.0,
+      72.0
+    ],
+    "score": 0.056723520159721375,
+    "iou": 0.0,
+    "top_k": [
+      [
+        67.0,
+        72.0,
+        0.056723520159721375
+      ],
+      [
+        0.0,
+        5.0,
+        0.04798373952507973
+      ],
+      [
+        43.0,
+        56.0,
+        0.046775270253419876
+      ]
+    ]
+  },
+  {
+    "video": "Vandalism028_x264.mp4",
+    "query": "The man in clothes and hat poured the liquid in his hand on the hood of the black car, and then walked towards the rear of the car while pouring it",
+    "split": "dev",
+    "ground_truth": [
+      61.3,
+      68.2
+    ],
+    "prediction": [
+      90.0,
+      97.0
+    ],
+    "score": 0.057931967079639435,
+    "iou": 0.0,
+    "top_k": [
+      [
+        90.0,
+        97.0,
+        0.057931967079639435
+      ],
+      [
+        67.0,
+        72.0,
+        0.0551082119345665
+      ],
+      [
+        102.0,
+        107.0,
+        0.0497559979557991
       ]
     ]
   }

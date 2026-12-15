@@ -1,0 +1,8 @@
+setting,flags,dev_n_queries,dev_R@1@0.3,dev_R@1@0.5,dev_R@1@0.7,dev_mIoU,test_n_queries,test_R@1@0.3,test_R@1@0.5,test_R@1@0.7,test_mIoU,n_videos,indexing_time_total_s,indexing_time_per_video_s
+baseline,none (baseline),20,1.0000,1.0000,1.0000,0.8512,30,0.9333,0.9333,0.9333,0.8083,10,5.8485,0.5848
+E1_motion_gating,use_motion_gating=True,20,1.0000,1.0000,1.0000,0.8490,30,0.9000,0.9000,0.9000,0.7800,10,3.3653,0.3365
+E2_tiling,use_tiling=True,20,1.0000,1.0000,1.0000,0.8811,30,0.9333,0.9333,0.9333,0.8038,10,21.9952,2.1995
+E3_detector_crops,use_detector_crops=True,20,1.0000,1.0000,1.0000,0.8457,30,0.9333,0.9333,0.9333,0.8083,10,8.6806,0.8681
+E4_prompt_template,prompt_template=a CCTV frame of {query},20,1.0000,1.0000,1.0000,0.8362,30,0.9333,0.9333,0.9333,0.8055,10,5.8550,0.5855
+E5_background_subtraction,use_background_subtraction=True,20,1.0000,1.0000,0.9500,0.8415,30,0.9333,0.9333,0.9333,0.7954,10,5.9532,0.5953
+final_combination,use_tiling=True,20,1.0000,1.0000,1.0000,0.8811,30,0.9333,0.9333,0.9333,0.8038,10,21.7047,2.1705

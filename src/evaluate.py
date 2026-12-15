@@ -8,6 +8,8 @@ from src.metrics import mean_iou, recall_at_iou, temporal_iou
 from src.pipeline import search
 
 IOU_THRESHOLDS = (0.3, 0.5, 0.7)
+
+BOOTSTRAP_METRICS = [f"R@1@{t:.1f}" for t in IOU_THRESHOLDS] + ["mIoU"]
 SPLITS = ("dev", "test")
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -70,4 +72,22 @@ def summarise(records: list[dict[str, object]], split: str) -> dict[str, object]
     for threshold in IOU_THRESHOLDS:
         row[f"R@1@{threshold:.1f}"] = recall_at_iou(predictions, truths, threshold)
     row["mIoU"] = mean_iou(predictions, truths)
+    return row
+
+
+def summarise_with_ci(
+    records: list[dict[str, object]],
+    split: str,
+    n_resamples: int = 2000,
+    seed: int = 42,
+) -> dict[str, object]:
+    """Like ``summarise`` but adds cluster-bootstrap 95% CI columns."""
+    from src.bootstrap import cluster_bootstrap
+
+    row = summarise(records, split)
+    split_records = [r for r in records if r["split"] == split]
+    ci = cluster_bootstrap(split_records, n_resamples=n_resamples, seed=seed)
+    for metric in BOOTSTRAP_METRICS:
+        row[f"{metric}_ci_lo"] = ci[metric]["ci_lo"]
+        row[f"{metric}_ci_hi"] = ci[metric]["ci_hi"]
     return row

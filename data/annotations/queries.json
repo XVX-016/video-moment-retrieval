@@ -1,352 +1,660 @@
 [
   {
-    "video": "lot_01.mp4",
-    "query": "a person in a red shirt walks across the parking lot",
-    "start": 10.0,
-    "end": 18.0,
-    "split": "dev"
-  },
-  {
-    "video": "lot_01.mp4",
-    "query": "a white car drives across the parking lot",
-    "start": 35.0,
+    "video": "Arrest048_x264.mp4",
+    "query": "A man in police uniform grabbed the man in red, the man in black pulled the man in police uniform, and another man in police uniform pulled the man in black away.",
+    "start": 38.4,
     "end": 43.0,
-    "split": "dev"
-  },
-  {
-    "video": "lot_01.mp4",
-    "query": "a person carrying a bag walks to the gate",
-    "start": 60.0,
-    "end": 70.0,
     "split": "test"
   },
   {
-    "video": "lot_01.mp4",
-    "query": "two people walk toward each other",
-    "start": 85.0,
-    "end": 92.0,
+    "video": "Arrest048_x264.mp4",
+    "query": "The man in red was standing in the store, and a woman walked into the supermarket and pointed outside and said something.",
+    "start": 4.8,
+    "end": 19.1,
     "split": "test"
   },
   {
-    "video": "lot_01.mp4",
-    "query": "a person in a green shirt stands near the car",
-    "start": 100.0,
-    "end": 106.0,
+    "video": "Arrest046_x264.mp4",
+    "query": "The man in black looked down at the thing in his hand. He was wearing a pair of purple gloves. The man in black vest was standing by the wall.",
+    "start": 17.6,
+    "end": 39.0,
     "split": "test"
   },
   {
-    "video": "gate_01.mp4",
-    "query": "a person in a green shirt walks to the gate",
-    "start": 8.0,
+    "video": "Arrest046_x264.mp4",
+    "query": "A male police officer walked from the bottom of the screen to the top, talked to the person in the window and then walked away",
+    "start": 184.6,
+    "end": 202.2,
+    "split": "test"
+  },
+  {
+    "video": "Arrest050_x264.mp4",
+    "query": " Several cars were parked on the side of the road, and a bunch of people were doing something in a circle in front of the building.",
+    "start": 207.6,
+    "end": 236.5,
+    "split": "test"
+  },
+  {
+    "video": "Arrest050_x264.mp4",
+    "query": "A police car followed and parked next to the building, with its lights flashing on the roof.",
+    "start": 72.9,
+    "end": 101.3,
+    "split": "test"
+  },
+  {
+    "video": "Arson023_x264.mp4",
+    "query": "The man threw a fire into the car and left, and the car started to burn.",
+    "start": 40.9,
+    "end": 45.3,
+    "split": "test"
+  },
+  {
+    "video": "Arson023_x264.mp4",
+    "query": "Man poured gasoline on the car, mainly on the rear and top of the car",
+    "start": 17.8,
+    "end": 36.8,
+    "split": "test"
+  },
+  {
+    "video": "Arson025_x264.mp4",
+    "query": "The two people came to the car and used water cannons to put out the fire, but the fire was not extinguished.",
+    "start": 70.2,
+    "end": 80.3,
+    "split": "test"
+  },
+  {
+    "video": "Arson025_x264.mp4",
+    "query": "A man ran to the driver's seat of the car next to the burning car and drove the other car away.",
+    "start": 90.1,
+    "end": 100.7,
+    "split": "test"
+  },
+  {
+    "video": "Arson035_x264.mp4",
+    "query": "The man on fire kept running from one end to the other, but the fire never went out.",
+    "start": 26.5,
+    "end": 42.2,
+    "split": "test"
+  },
+  {
+    "video": "Arson035_x264.mp4",
+    "query": "A man in a hat came to a van and poured gasoline on the windshield",
+    "start": 10.9,
+    "end": 18.9,
+    "split": "test"
+  },
+  {
+    "video": "Arson024_x264.mp4",
+    "query": "A man in white poured gasoline on a man lying in the lower right corner.",
+    "start": 41.4,
+    "end": 43.5,
+    "split": "test"
+  },
+  {
+    "video": "Arson024_x264.mp4",
+    "query": "The man in white lit the fire and the whole room started to burn.",
+    "start": 48.5,
+    "end": 50.7,
+    "split": "test"
+  },
+  {
+    "video": "Burglary082_x264.mp4",
+    "query": "A man in black appeared near the house on the opposite side of the road, walking around from the side of the house to the front of the house.",
+    "start": 14.7,
+    "end": 23.7,
+    "split": "test"
+  },
+  {
+    "video": "Burglary082_x264.mp4",
+    "query": "I saw a man in black and a man in a white T-shirt walking towards the side of the house near the car.",
+    "start": 78.3,
+    "end": 92.2,
+    "split": "test"
+  },
+  {
+    "video": "Burglary085_x264.mp4",
+    "query": "A stout African-American man wearing a blue shirt and jeans looked in at the door.",
+    "start": 1.3,
+    "end": 3.8,
+    "split": "test"
+  },
+  {
+    "video": "Burglary085_x264.mp4",
+    "query": "There is a white cloth-like object floating in the hand of one of them.",
+    "start": 84.2,
+    "end": 86.2,
+    "split": "test"
+  },
+  {
+    "video": "Burglary073_x264.mp4",
+    "query": "The boy turned around twice in front of the door and then hid under the window and looked towards the door.",
+    "start": 41.2,
+    "end": 44.3,
+    "split": "test"
+  },
+  {
+    "video": "Burglary073_x264.mp4",
+    "query": "An African-American teenager wearing a dark T-shirt and light pants walked towards the room from a distance.",
+    "start": 0.8,
+    "end": 13.1,
+    "split": "test"
+  },
+  {
+    "video": "Burglary067_x264.mp4",
+    "query": "The man then picked up two shoes from under the table.",
+    "start": 13.3,
+    "end": 16.1,
+    "split": "test"
+  },
+  {
+    "video": "Burglary067_x264.mp4",
+    "query": "The man searched under the table and on the table.",
+    "start": 10.3,
+    "end": 13.1,
+    "split": "test"
+  },
+  {
+    "video": "RoadAccidents126_x264.mp4",
+    "query": "The following carriages collided",
+    "start": 13.3,
+    "end": 31.4,
+    "split": "test"
+  },
+  {
+    "video": "RoadAccidents126_x264.mp4",
+    "query": "Train moving",
+    "start": 0.4,
+    "end": 10.3,
+    "split": "test"
+  },
+  {
+    "video": "RoadAccidents125_x264.mp4",
+    "query": "A black car collided with a straight black car while turning at a traffic light",
+    "start": 15.7,
+    "end": 18.7,
+    "split": "test"
+  },
+  {
+    "video": "RoadAccidents125_x264.mp4",
+    "query": "A man in a black shirt and a black car passed by",
+    "start": 0.6,
+    "end": 15.7,
+    "split": "test"
+  },
+  {
+    "video": "RoadAccidents132_x264.mp4",
+    "query": "When a white car turned, a motorcycle rushed over and the motorcycle driver was hit on the sidewalk.",
+    "start": 5.5,
+    "end": 15.3,
+    "split": "test"
+  },
+  {
+    "video": "RoadAccidents132_x264.mp4",
+    "query": "The driver of the white car got out of the car and walked to the sidewalk",
+    "start": 15.3,
+    "end": 30.4,
+    "split": "test"
+  },
+  {
+    "video": "RoadAccidents115_x264.mp4",
+    "query": "The white car that was turning hit a motorcycle. The motorcycle was smashed and the owner of the motorcycle was hit and flew onto the road.",
+    "start": 3.0,
+    "end": 10.0,
+    "split": "test"
+  },
+  {
+    "video": "RoadAccidents138_x264.mp4",
+    "query": ", a mother and daughter were hit by a red car while crossing the road, and then the red car drove away",
+    "start": 0.2,
     "end": 15.0,
-    "split": "dev"
-  },
-  {
-    "video": "gate_01.mp4",
-    "query": "a person carrying a bag walks past the gate",
-    "start": 28.0,
-    "end": 36.0,
-    "split": "dev"
-  },
-  {
-    "video": "gate_01.mp4",
-    "query": "a person in a yellow shirt stands near the gate",
-    "start": 45.0,
-    "end": 52.0,
     "split": "test"
   },
   {
-    "video": "gate_01.mp4",
-    "query": "a person in a red shirt walks left to right past the gate",
-    "start": 60.0,
-    "end": 68.0,
+    "video": "Robbery101_x264.mp4",
+    "query": "A man wearing a black hat and blue clothes stood in front of the counter, and a clerk wearing a white apron and black hat stood behind the counter at the cashier.",
+    "start": 8.5,
+    "end": 16.6,
     "split": "test"
   },
   {
-    "video": "gate_01.mp4",
-    "query": "a white car drives through the gate",
-    "start": 75.0,
-    "end": 83.0,
+    "video": "Robbery101_x264.mp4",
+    "query": "The clerk wearing a white apron and a black hat clicks on the checkout display to talk to a man wearing a black hat and blue clothes.",
+    "start": 16.6,
+    "end": 39.5,
     "split": "test"
   },
   {
-    "video": "street_01.mp4",
-    "query": "a black car drives down the street",
-    "start": 12.0,
-    "end": 20.0,
-    "split": "dev"
-  },
-  {
-    "video": "street_01.mp4",
-    "query": "a person in a blue shirt walks along the sidewalk",
-    "start": 40.0,
-    "end": 48.0,
-    "split": "dev"
-  },
-  {
-    "video": "street_01.mp4",
-    "query": "a person carrying a bag walks on the street",
-    "start": 65.0,
-    "end": 74.0,
+    "video": "Robbery102_x264.mp4",
+    "query": "A man in black ran into the yard, holding a knife in his hand, and then the woman in black stood up and stepped aside.",
+    "start": 49.1,
+    "end": 51.8,
     "split": "test"
   },
   {
-    "video": "street_01.mp4",
-    "query": "a white truck drives left to right",
-    "start": 95.0,
-    "end": 104.0,
+    "video": "Robbery102_x264.mp4",
+    "query": "The white gate of the yard slowly closed, and a motorcycle drove to the gate of the yard, with two people sitting on the motorcycle.",
+    "start": 26.9,
+    "end": 32.1,
     "split": "test"
   },
   {
-    "video": "street_01.mp4",
-    "query": "two people walk together on the sidewalk",
-    "start": 120.0,
-    "end": 128.0,
+    "video": "Robbery093_x264.mp4",
+    "query": "A man entered the house, and next to him a child stood next to a chair and read a tablet.",
+    "start": 0.0,
+    "end": 4.0,
     "split": "test"
   },
   {
-    "video": "warehouse_01.mp4",
-    "query": "a person in a yellow shirt walks across the warehouse floor",
-    "start": 8.0,
-    "end": 15.0,
-    "split": "dev"
-  },
-  {
-    "video": "warehouse_01.mp4",
-    "query": "a person carrying a box walks through the warehouse",
-    "start": 30.0,
-    "end": 38.0,
-    "split": "dev"
-  },
-  {
-    "video": "warehouse_01.mp4",
-    "query": "a white truck drives past the shelves",
-    "start": 50.0,
-    "end": 57.0,
+    "video": "Robbery093_x264.mp4",
+    "query": "A woman leaned on the counter, and the child looked up at the man with a tablet.",
+    "start": 8.1,
+    "end": 11.8,
     "split": "test"
   },
   {
-    "video": "warehouse_01.mp4",
-    "query": "a person in a blue shirt stands near the shelves",
-    "start": 68.0,
-    "end": 75.0,
+    "video": "Robbery112_x264.mp4",
+    "query": "A car drove up on the road and several men got out and took away the two people behind the white car.",
+    "start": 18.9,
+    "end": 30.5,
     "split": "test"
   },
   {
-    "video": "warehouse_01.mp4",
-    "query": "two people walk in the warehouse",
-    "start": 85.0,
-    "end": 92.0,
+    "video": "Robbery112_x264.mp4",
+    "query": "Several men suddenly rushed out of the door, and a naked man with a gun chased out from behind.",
+    "start": 32.8,
+    "end": 41.8,
     "split": "test"
   },
   {
-    "video": "entrance_01.mp4",
-    "query": "a person in a green shirt walks to the entrance",
-    "start": 15.0,
-    "end": 23.0,
-    "split": "dev"
-  },
-  {
-    "video": "entrance_01.mp4",
-    "query": "a person carrying a bag walks to the entrance",
-    "start": 45.0,
-    "end": 53.0,
-    "split": "dev"
-  },
-  {
-    "video": "entrance_01.mp4",
-    "query": "a person in a red shirt walks out of the entrance",
-    "start": 80.0,
-    "end": 89.0,
+    "video": "Robbery085_x264.mp4",
+    "query": "Several men are in a group on the left and a group on the right.",
+    "start": 0.0,
+    "end": 6.9,
     "split": "test"
   },
   {
-    "video": "entrance_01.mp4",
-    "query": "two people walk toward each other near the entrance",
-    "start": 115.0,
-    "end": 124.0,
+    "video": "Robbery085_x264.mp4",
+    "query": "The man in front of the counter stepped forward and watched the two fighting.",
+    "start": 18.1,
+    "end": 29.8,
     "split": "test"
   },
   {
-    "video": "entrance_01.mp4",
-    "query": "a white car drives past the entrance",
-    "start": 150.0,
-    "end": 158.0,
+    "video": "Shoplifting036_x264.mp4",
+    "query": "The woman in the striped skirt pulled out another black dress. The woman in the purple skirt next to her put the pile of clothes she pulled out into her skirt, picked up the child and went out.",
+    "start": 98.7,
+    "end": 116.2,
     "split": "test"
   },
   {
-    "video": "lot_02.mp4",
-    "query": "a person in a blue shirt walks left to right in the parking lot",
+    "video": "Shoplifting038_x264.mp4",
+    "query": "The woman slipped to the side, the man followed her and looked over, then came back, and the man sat on the stool",
+    "start": 62.6,
+    "end": 74.7,
+    "split": "test"
+  },
+  {
+    "video": "Shoplifting038_x264.mp4",
+    "query": "The woman handed the man something, and the man gave it to the woman after looking at it.",
+    "start": 75.8,
+    "end": 77.8,
+    "split": "test"
+  },
+  {
+    "video": "Shoplifting042_x264.mp4",
+    "query": "The man walked from the corner of the counter to the counter of the woman wearing sunglasses, pointed at the product and explained it to her, then took something to give to the woman",
     "start": 10.0,
-    "end": 17.0,
+    "end": 18.9,
+    "split": "test"
+  },
+  {
+    "video": "Shoplifting042_x264.mp4",
+    "query": "The man took something from the glass shelf, then took something from the corner and placed it in front of the woman wearing sunglasses",
+    "start": 129.9,
+    "end": 139.0,
+    "split": "test"
+  },
+  {
+    "video": "Stealing078_x264.mp4",
+    "query": "The man in gray walked to the front of the red motorcycle and started to pry it, and then the lights of the motorcycle came on.",
+    "start": 38.8,
+    "end": 51.5,
+    "split": "test"
+  },
+  {
+    "video": "Stealing078_x264.mp4",
+    "query": "A red motorcycle is parked at the bottom of the screen",
+    "start": 0.0,
+    "end": 12.7,
+    "split": "test"
+  },
+  {
+    "video": "Stealing081_x264.mp4",
+    "query": "A man ran to a gray car in the middle of three cars parked side by side. He opened the door of the gray car, closed it, turned around and ran away.",
+    "start": 10.6,
+    "end": 23.1,
+    "split": "test"
+  },
+  {
+    "video": "Stealing081_x264.mp4",
+    "query": "Two people walked out of the black car. A man with a beard walked to the gray car and opened the door.",
+    "start": 27.1,
+    "end": 35.8,
+    "split": "test"
+  },
+  {
+    "video": "Stealing080_x264.mp4",
+    "query": "The man in white and blue who were dragged out of the car rushed to the white car and pulled out the man in gray.",
+    "start": 15.8,
+    "end": 29.0,
+    "split": "test"
+  },
+  {
+    "video": "Stealing080_x264.mp4",
+    "query": "Two men in black ran to the white car parked on the roadside, opened the door and dragged out the people in the car",
+    "start": 3.0,
+    "end": 15.8,
+    "split": "test"
+  },
+  {
+    "video": "Vandalism036_x264.mp4",
+    "query": "A naked man walked into the store, walked to the counter, held the counter with both hands and looked around",
+    "start": 0.0,
+    "end": 8.6,
+    "split": "test"
+  },
+  {
+    "video": "Vandalism036_x264.mp4",
+    "query": "The shirtless man glanced inside the counter and suddenly threw an item on the counter to the ground.",
+    "start": 14.3,
+    "end": 18.2,
+    "split": "test"
+  },
+  {
+    "video": "Vandalism039_x264.mp4",
+    "query": "A man ran onto a black car parked on the roadside, stamped on it, jumped down, and ran across the road with the two runners in front of him.",
+    "start": 14.6,
+    "end": 20.9,
+    "split": "test"
+  },
+  {
+    "video": "Vandalism039_x264.mp4",
+    "query": "The three people ran a few steps and walked away on the sidewalk.",
+    "start": 20.9,
+    "end": 29.4,
+    "split": "test"
+  },
+  {
+    "video": "Vandalism040_x264.mp4",
+    "query": "The man in black without the hat dropped the white object in his hand and walked to the man in black with the hat, and then the two left together",
+    "start": 6.2,
+    "end": 14.9,
+    "split": "test"
+  },
+  {
+    "video": "Vandalism040_x264.mp4",
+    "query": "Two men in black wearing hats and a man in black without hats walked into the room and walked around before leaving.",
+    "start": 24.1,
+    "end": 34.0,
+    "split": "test"
+  },
+  {
+    "video": "Arrest040_x264.mp4",
+    "query": " Several police officers got out of the police car and rushed to the white car.",
+    "start": 23.4,
+    "end": 44.8,
     "split": "dev"
   },
   {
-    "video": "lot_02.mp4",
-    "query": "a black car drives across the parking lot",
-    "start": 32.0,
-    "end": 40.0,
+    "video": "Arrest022_x264.mp4",
+    "query": "The man was shot and fell to the ground. One policeman kicked away the man's things and asked the woman to leave. The other two policemen pressed on the man to control him.",
+    "start": 18.9,
+    "end": 31.8,
     "split": "dev"
   },
   {
-    "video": "lot_02.mp4",
-    "query": "a person carrying a bag walks between the cars",
-    "start": 55.0,
-    "end": 63.0,
-    "split": "test"
-  },
-  {
-    "video": "lot_02.mp4",
-    "query": "a person in a red shirt stands near the gate",
-    "start": 75.0,
-    "end": 82.0,
-    "split": "test"
-  },
-  {
-    "video": "lot_02.mp4",
-    "query": "two people walk across the parking lot",
-    "start": 92.0,
-    "end": 100.0,
-    "split": "test"
-  },
-  {
-    "video": "street_02.mp4",
-    "query": "a person in a yellow shirt walks along the street",
-    "start": 10.0,
-    "end": 18.0,
+    "video": "Arrest022_x264.mp4",
+    "query": "A shirtless man came out of the door and walked forward with an object in his hand.",
+    "start": 3.1,
+    "end": 15.3,
     "split": "dev"
   },
   {
-    "video": "street_02.mp4",
-    "query": "a white car drives down the street",
-    "start": 35.0,
-    "end": 43.0,
+    "video": "Arrest037_x264.mp4",
+    "query": "Two policemen and two other men came out of the door to stop the man running outside.",
+    "start": 8.5,
+    "end": 18.1,
     "split": "dev"
   },
   {
-    "video": "street_02.mp4",
-    "query": "a person carrying a bag walks left to right",
-    "start": 58.0,
-    "end": 67.0,
-    "split": "test"
-  },
-  {
-    "video": "street_02.mp4",
-    "query": "a person in a green shirt rides a bicycle",
-    "start": 85.0,
-    "end": 93.0,
-    "split": "test"
-  },
-  {
-    "video": "street_02.mp4",
-    "query": "a black truck drives right to left",
-    "start": 112.0,
-    "end": 120.0,
-    "split": "test"
-  },
-  {
-    "video": "corridor_01.mp4",
-    "query": "a person in a red shirt walks down the corridor",
-    "start": 8.0,
-    "end": 15.0,
+    "video": "Arrest037_x264.mp4",
+    "query": "The man opened the iron door to let the motorcycle out and then closed it again.",
+    "start": 33.8,
+    "end": 42.4,
     "split": "dev"
   },
   {
-    "video": "corridor_01.mp4",
-    "query": "a person carrying a bag walks along the corridor",
-    "start": 25.0,
-    "end": 32.0,
+    "video": "Arson047_x264.mp4",
+    "query": "The man lit the advertisement hanging on the wall in the elevator.",
+    "start": 14.5,
+    "end": 20.3,
     "split": "dev"
   },
   {
-    "video": "corridor_01.mp4",
-    "query": "a person in a blue shirt stands in the corridor",
-    "start": 42.0,
-    "end": 49.0,
-    "split": "test"
-  },
-  {
-    "video": "corridor_01.mp4",
-    "query": "a person in a yellow shirt walks right to left",
-    "start": 58.0,
-    "end": 66.0,
-    "split": "test"
-  },
-  {
-    "video": "corridor_01.mp4",
-    "query": "two people walk toward each other in the corridor",
-    "start": 75.0,
-    "end": 82.0,
-    "split": "test"
-  },
-  {
-    "video": "gate_02.mp4",
-    "query": "a white car drives through the gate",
-    "start": 12.0,
-    "end": 20.0,
+    "video": "Arson047_x264.mp4",
+    "query": "A man in blue pressed the elevator button at the elevator door",
+    "start": 0.8,
+    "end": 7.5,
     "split": "dev"
   },
   {
-    "video": "gate_02.mp4",
-    "query": "a person in a blue shirt walks to the gate",
-    "start": 38.0,
-    "end": 46.0,
+    "video": "Arson044_x264.mp4",
+    "query": "A man in black set a motorcycle parked on the roadside on fire and left",
+    "start": 3.1,
+    "end": 10.9,
     "split": "dev"
   },
   {
-    "video": "gate_02.mp4",
-    "query": "a person carrying a bag stands near the gate",
-    "start": 62.0,
-    "end": 71.0,
-    "split": "test"
-  },
-  {
-    "video": "gate_02.mp4",
-    "query": "a person in a yellow shirt walks past the gate",
-    "start": 90.0,
-    "end": 98.0,
-    "split": "test"
-  },
-  {
-    "video": "gate_02.mp4",
-    "query": "two people walk past the gate",
-    "start": 120.0,
-    "end": 128.0,
-    "split": "test"
-  },
-  {
-    "video": "warehouse_02.mp4",
-    "query": "a person in a green shirt walks across the floor",
-    "start": 10.0,
-    "end": 18.0,
+    "video": "Arson044_x264.mp4",
+    "query": "A man came over with something, put it down and then walked away",
+    "start": 32.4,
+    "end": 38.9,
     "split": "dev"
   },
   {
-    "video": "warehouse_02.mp4",
-    "query": "a black truck drives through the warehouse",
-    "start": 35.0,
-    "end": 43.0,
+    "video": "Burglary056_x264.mp4",
+    "query": "In a crowded room, a man in a white hoodie was rummaging around at a table full of things.",
+    "start": 1.7,
+    "end": 4.6,
     "split": "dev"
   },
   {
-    "video": "warehouse_02.mp4",
-    "query": "a person carrying a bag walks past the shelves",
-    "start": 58.0,
-    "end": 66.0,
-    "split": "test"
+    "video": "Burglary056_x264.mp4",
+    "query": "Another man wearing the same clothes came in and was looking for items on the table.",
+    "start": 5.3,
+    "end": 11.2,
+    "split": "dev"
   },
   {
-    "video": "warehouse_02.mp4",
-    "query": "a person in a red shirt stands near the shelves",
-    "start": 82.0,
-    "end": 90.0,
-    "split": "test"
+    "video": "Burglary096_x264.mp4",
+    "query": "The man in the hooded jacket ran a few steps and then returned to the door of the room, raised his hands and walked out.",
+    "start": 193.1,
+    "end": 200.1,
+    "split": "dev"
   },
   {
-    "video": "warehouse_02.mp4",
-    "query": "two people walk toward each other",
-    "start": 105.0,
-    "end": 113.0,
-    "split": "test"
+    "video": "Burglary096_x264.mp4",
+    "query": "An African-American man entered the room, wearing a black and white striped hooded coat, followed by another African-American man in a black coat.",
+    "start": 26.3,
+    "end": 30.3,
+    "split": "dev"
+  },
+  {
+    "video": "Burglary003_x264.mp4",
+    "query": "The man took out a small cardboard box from a large cardboard box and clamped it under his arm.",
+    "start": 10.5,
+    "end": 13.5,
+    "split": "dev"
+  },
+  {
+    "video": "RoadAccidents019_x264.mp4",
+    "query": "A motorcycle carrying two people hit a moving black car, and the two people on the motorcycle were knocked away.",
+    "start": 24.3,
+    "end": 30.6,
+    "split": "dev"
+  },
+  {
+    "video": "RoadAccidents019_x264.mp4",
+    "query": " Pedestrians on the roadside helped two people who fell to the ground",
+    "start": 30.6,
+    "end": 43.8,
+    "split": "dev"
+  },
+  {
+    "video": "RoadAccidents081_x264.mp4",
+    "query": "A black car crashed into a white car and two black cars on the roadside",
+    "start": 13.4,
+    "end": 20.7,
+    "split": "dev"
+  },
+  {
+    "video": "RoadAccidents074_x264.mp4",
+    "query": "After the white car drove away, the man on the motorcycle lay on the ground, and people came up to check",
+    "start": 15.7,
+    "end": 30.5,
+    "split": "dev"
+  },
+  {
+    "video": "RoadAccidents074_x264.mp4",
+    "query": "The white car collided with a motorcycle while turning. The owner got out of the car to check.",
+    "start": 34.5,
+    "end": 48.4,
+    "split": "dev"
+  },
+  {
+    "video": "Robbery150_x264.mp4",
+    "query": "The passerby was pushed to the ground, and the two escaped on a motorcycle.",
+    "start": 110.2,
+    "end": 119.4,
+    "split": "dev"
+  },
+  {
+    "video": "Robbery150_x264.mp4",
+    "query": "A man got off a motorcycle and started to argue with passers-by.",
+    "start": 83.7,
+    "end": 108.8,
+    "split": "dev"
+  },
+  {
+    "video": "Robbery114_x264.mp4",
+    "query": "A man with a gun ran out and pointed the gun at the door. Suddenly the glass around him shattered and the man ran away again.",
+    "start": 36.4,
+    "end": 46.1,
+    "split": "dev"
+  },
+  {
+    "video": "Robbery114_x264.mp4",
+    "query": "The bustling crowd suddenly dispersed after a burst of shaking, with a few people lying on the ground.",
+    "start": 8.3,
+    "end": 26.0,
+    "split": "dev"
+  },
+  {
+    "video": "Robbery024_x264.mp4",
+    "query": "A man in a white shirt was about to approach when a man wearing a white hat and holding a gun came out of the door next to him.",
+    "start": 68.9,
+    "end": 75.1,
+    "split": "dev"
+  },
+  {
+    "video": "Robbery024_x264.mp4",
+    "query": "There is a man in black clothes in the lower left corner of the screen holding a gun and fighting with another man",
+    "start": 2.8,
+    "end": 26.7,
+    "split": "dev"
+  },
+  {
+    "video": "Robbery148_x264.mp4",
+    "query": "The man turned around to communicate with others, and another man rushed over, while a man stood watching.",
+    "start": 15.1,
+    "end": 29.8,
+    "split": "dev"
+  },
+  {
+    "video": "Robbery148_x264.mp4",
+    "query": "Then a man appeared, five people were communicating and wandering, and a man walked away.",
+    "start": 69.4,
+    "end": 94.0,
+    "split": "dev"
+  },
+  {
+    "video": "Shoplifting010_x264.mp4",
+    "query": "A middle-aged woman came with dark skin and curly hair. She was wearing a white top and carrying a brown handbag. She walked straight to the shelf filled with drinks and potato chips. , took a box of potato chips from the top and looked back and forth in his hands.",
+    "start": 0.0,
+    "end": 10.1,
+    "split": "dev"
+  },
+  {
+    "video": "Shoplifting010_x264.mp4",
+    "query": "When the woman wearing a white top turned around, another woman came. She was also wearing a white top and was holding a schoolbag in her hand. She was taller than the woman wearing a white top. The women are shorter.",
+    "start": 11.5,
+    "end": 20.3,
+    "split": "dev"
+  },
+  {
+    "video": "Shoplifting048_x264.mp4",
+    "query": "Four women walked to the checkout area and queued up. The two women at the back walked behind the two men in front, and then the woman in the red skirt gave the pants in her hand to the checkout counter. woman",
+    "start": 52.0,
+    "end": 56.1,
+    "split": "dev"
+  },
+  {
+    "video": "Shoplifting048_x264.mp4",
+    "query": "A man in front of the counter held up a shoe to the woman inside the counter. The woman put the pants in her hand on the counter, turned and left",
+    "start": 90.3,
+    "end": 97.7,
+    "split": "dev"
+  },
+  {
+    "video": "Stealing028_x264.mp4",
+    "query": "A man in black with a hat got out of the black car. He faced the black car and tugged on his pants, then turned around and walked towards the yellow car.",
+    "start": 16.0,
+    "end": 25.6,
+    "split": "dev"
+  },
+  {
+    "video": "Stealing028_x264.mp4",
+    "query": "The man in black got out of the black car, opened the door of the yellow car, got in, and then closed the door.",
+    "start": 36.7,
+    "end": 40.9,
+    "split": "dev"
+  },
+  {
+    "video": "Stealing051_x264.mp4",
+    "query": " Two men got out of the car and walked towards the black vehicle parked on the roadside and started to open the door.",
+    "start": 22.2,
+    "end": 35.0,
+    "split": "dev"
+  },
+  {
+    "video": "Stealing051_x264.mp4",
+    "query": "The white car drove forward for a short distance, and the man in the car opened the trunk.",
+    "start": 47.2,
+    "end": 59.0,
+    "split": "dev"
+  },
+  {
+    "video": "Vandalism028_x264.mp4",
+    "query": "The man in clothes and hat walked around to the front of the black car while pouring the liquid in his hand, poured a large amount of liquid on the hood of the black car, then put away the bottle and screwed on the lid",
+    "start": 80.5,
+    "end": 88.4,
+    "split": "dev"
+  },
+  {
+    "video": "Vandalism028_x264.mp4",
+    "query": "The man in clothes and hat poured the liquid in his hand on the hood of the black car, and then walked towards the rear of the car while pouring it",
+    "start": 61.3,
+    "end": 68.2,
+    "split": "dev"
   }
 ]
