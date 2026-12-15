@@ -9,6 +9,7 @@ from typing import Any
 import numpy as np
 
 from src.embed import embed_images, embed_text
+from src.localize import locate, smooth
 from src.motion import gate_frames
 from src.video_io import sample_frames
 
@@ -146,4 +147,14 @@ def score_curve(video_path: str, query: str, config: dict[str, Any]) -> np.ndarr
 
 def search(video_path: str, query: str, config: dict[str, Any]) -> list[tuple[float, float, float]]:
     """Return ranked (start, end, score) segments for ``query`` on ``video_path``."""
-    raise NotImplementedError
+    curve = score_curve(video_path, query, config)
+    smoothed = smooth(curve, int(config["smooth_window"]))
+    return locate(
+        smoothed,
+        fps=float(config["fps"]),
+        threshold_ratio=float(config["threshold_ratio"]),
+        top_k=int(config["top_k"]),
+        nms_iou=float(config["nms_iou"]),
+        min_len=float(config["min_len"]),
+        max_len=float(config["max_len"]),
+    )
