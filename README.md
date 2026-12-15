@@ -32,6 +32,7 @@ python scripts/make_synthetic_videos.py      # generate demo data/raw + queries.
 python scripts/validate_annotations.py       # check the annotation file
 python scripts/make_annotation_template.py   # skeleton from data/raw
 python scripts/index_videos.py
+python scripts/plot_curve.py 0 1 5 6 10   # score plots for queries by index
 python scripts/run_eval.py
 python scripts/run_ablation.py
 python app.py

@@ -33,6 +33,10 @@ def test_default_config_loads() -> None:
         "top_k": 3,
         "nms_iou": 0.5,
         "motion_threshold": 0.5,
+        "use_motion_gating": False,
+        "prompt_template": None,
+        "batch_size": 16,
+        "cache_dir": "data/cache",
     }
 
 
