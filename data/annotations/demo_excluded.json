@@ -1,0 +1,12 @@
+{
+  "note": "Videos excluded from the demo dropdown because they are not demo-available (7 clips, 14 queries).",
+  "excluded": [
+    "Arson035_x264.mp4",
+    "Arson024_x264.mp4",
+    "Robbery102_x264.mp4",
+    "Robbery112_x264.mp4",
+    "Arrest022_x264.mp4",
+    "Robbery114_x264.mp4",
+    "Robbery024_x264.mp4"
+  ]
+}
