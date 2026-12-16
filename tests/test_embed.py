@@ -3,11 +3,56 @@ from __future__ import annotations
 
 import numpy as np
 
-from src.embed import background_subtract, format_query, l2_normalise, tile_image
+from src.embed import (
+    background_subtract,
+    first_clause,
+    format_query,
+    l2_normalise,
+    model_for_config,
+    split_clauses,
+    tile_image,
+)
 
 
 def test_format_query_bare() -> None:
     assert format_query("  a person walks  ", None) == "a person walks"
+
+
+def test_split_clauses_punctuation_and_keywords() -> None:
+    query = "The man in red stood up, and a woman walked in. Then he left"
+    assert split_clauses(query) == [
+        "The man in red stood up",
+        "a woman walked in",
+        "he left",
+    ]
+
+
+def test_split_clauses_whole_words_and_fallback() -> None:
+    # "android" must not split at "and".
+    assert split_clauses("The android device and a cable") == [
+        "The android device",
+        "a cable",
+    ]
+    assert split_clauses("Train moving") == ["Train moving"]
+    assert split_clauses("   ") == []
+
+
+def test_first_clause() -> None:
+    assert first_clause("A man ran, and a woman walked") == "A man ran"
+    assert first_clause("A red motorcycle is parked") == "A red motorcycle is parked"
+    assert first_clause("  ") == ""
+
+
+def test_model_for_config_switches_when_larger_flag_on() -> None:
+    config = {
+        "model": "base-model",
+        "batch_size": 16,
+        "use_larger_model": False,
+        "large_model": "large-model",
+        "large_model_batch_size": 8,
+    }
+    assert model_for_config(config) == ("base-model", 16)
+    assert model_for_config({**config, "use_larger_model": True}) == ("large-model", 8)
 
 
 def test_format_query_template_placeholder() -> None:

@@ -46,6 +46,10 @@ def test_default_config_loads() -> None:
         "detector_imgsz": 320,
         "max_crops_per_frame": 5,
         "use_background_subtraction": False,
+        "use_larger_model": False,
+        "large_model": "google/siglip-so400m-patch14-384",
+        "large_model_batch_size": 8,
+        "query_shortening": None,
     }
 
 

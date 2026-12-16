@@ -55,6 +55,16 @@ def test_cache_key_depends_on_hash_and_config() -> None:
     # Settings that do not change the image embeddings keep the same key.
     assert key == cache_key("abc", {**config, "prompt_template": "x {query}"})
     assert key == cache_key("abc", {**config, "use_background_subtraction": True})
+    assert key == cache_key("abc", {**config, "query_shortening": "first_clause"})
+    # E6 larger model resolves to a different embedding model -> different key.
+    large = {
+        **config,
+        "use_larger_model": True,
+        "large_model": "big-model",
+        "large_model_batch_size": 8,
+    }
+    assert cache_key("abc", large) == cache_key("abc", {**config, "model": "big-model"})
+    assert cache_key("abc", large) != key
     assert key != cache_key("abc", {**config, "use_tiling": True})
     assert key != cache_key("abc", {**config, "use_detector_crops": True})
 
@@ -128,10 +138,12 @@ def test_second_query_uses_cache_without_decoding_or_embedding(
 def _score_config(**overrides: object) -> dict[str, object]:
     config: dict[str, object] = {
         "model": "fake-model",
+        "batch_size": 2,
         "prompt_template": None,
         "use_tiling": False,
         "use_detector_crops": False,
         "use_background_subtraction": False,
+        "query_shortening": None,
     }
     config.update(overrides)
     return config
@@ -170,6 +182,54 @@ def test_score_curve_detector_crops_takes_max(monkeypatch: pytest.MonkeyPatch) -
     )
     crops = pipeline.score_curve("v.mp4", "q", _score_config(use_detector_crops=True))
     assert np.allclose(crops, [1.0, 1.0])
+
+
+def test_score_curve_query_shortening(monkeypatch: pytest.MonkeyPatch) -> None:
+    indexed = _fake_index(np.zeros(2))
+    monkeypatch.setattr(pipeline, "index", lambda video, config: indexed)
+    calls: list[str] = []
+
+    def fake_embed_text(query, model, template=None):
+        calls.append(query)
+        if query == "A man walked to the door":
+            return np.array([1.0, 0.0])
+        if query == "left":
+            return np.array([0.0, 1.0])
+        if query == "A man walked to the door and left":
+            return np.array([1.0, 1.0])
+        raise AssertionError(f"unexpected query: {query}")
+
+    monkeypatch.setattr(pipeline, "embed_text", fake_embed_text)
+    query = "A man walked to the door and left"
+
+    first = pipeline.score_curve(
+        "v.mp4", query, _score_config(query_shortening="first_clause")
+    )
+    assert calls == ["A man walked to the door"]
+    assert np.allclose(first, [1.0, 0.0])
+
+    calls.clear()
+    mean = pipeline.score_curve(
+        "v.mp4", query, _score_config(query_shortening="mean_clauses")
+    )
+    assert calls == ["A man walked to the door", "left"]
+    assert np.allclose(mean, [0.5, 0.5])
+
+    calls.clear()
+    plain = pipeline.score_curve("v.mp4", query, _score_config())
+    assert calls == [query]
+    assert np.allclose(plain, [1.0, 1.0])
+
+
+def test_score_curve_rejects_unknown_query_shortening(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    indexed = _fake_index(np.zeros(2))
+    monkeypatch.setattr(pipeline, "index", lambda video, config: indexed)
+    with pytest.raises(ValueError):
+        pipeline.score_curve(
+            "v.mp4", "q", _score_config(query_shortening="unknown")
+        )
 
 
 def test_score_curve_background_subtraction(monkeypatch: pytest.MonkeyPatch) -> None:

@@ -1,9 +1,10 @@
 """SigLIP image and text embeddings and image variants (tiles, crops)."""
 from __future__ import annotations
 
+import re
 from functools import lru_cache
 from pathlib import Path
-from typing import Sequence
+from typing import Any, Sequence
 
 import numpy as np
 import torch
@@ -32,6 +33,44 @@ def load_model(model_name: str) -> tuple[SiglipModel, SiglipProcessor]:
     model.eval()
     processor = SiglipProcessor.from_pretrained(model_name)
     return model, processor
+
+
+_CLAUSE_PATTERN = re.compile(
+    r"[.;!?]+" + r"|\b(?:and|then|but|while|after|before|when)\b", re.IGNORECASE
+)
+
+
+def split_clauses(query: str) -> list[str]:
+    """Split a query into clauses by punctuation and conjunction keywords.
+
+    Documented keyword rule: split on sentence punctuation (``. ; ! ?``) and on
+    the whole words ``and``, ``then``, ``but``, ``while``, ``after``, ``before``
+    and ``when`` (case-insensitive). Pieces shorter than two characters after
+    stripping punctuation are dropped. If no piece remains, the stripped query
+    is returned as a single clause.
+    """
+    clauses: list[str] = []
+    for piece in _CLAUSE_PATTERN.split(query):
+        cleaned = piece.strip(" ,;:.-")
+        if len(cleaned) >= 2:
+            clauses.append(cleaned)
+    if clauses:
+        return clauses
+    stripped = query.strip()
+    return [stripped] if stripped else []
+
+
+def first_clause(query: str) -> str:
+    """Return the first clause under the documented keyword split rule."""
+    clauses = split_clauses(query)
+    return clauses[0] if clauses else query.strip()
+
+
+def model_for_config(config: dict[str, Any]) -> tuple[str, int]:
+    """Return (model name, batch size) for the E6 larger-model flag."""
+    if config.get("use_larger_model", False):
+        return str(config["large_model"]), int(config["large_model_batch_size"])
+    return str(config["model"]), int(config["batch_size"])
 
 
 def format_query(query: str, template: str | None) -> str:

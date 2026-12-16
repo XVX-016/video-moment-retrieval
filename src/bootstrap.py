@@ -5,7 +5,7 @@ inside their video. Returns percentile confidence intervals.
 """
 from __future__ import annotations
 
-from typing import Any
+from typing import Any, Sequence
 
 import numpy as np
 
@@ -105,3 +105,43 @@ def paired_bootstrap(
             "ci_hi": float(np.percentile(arr, (1.0 - alpha) * 100.0)),
         }
     return result
+
+
+def cluster_bootstrap_mean(
+    records: list[dict[str, Any]],
+    values: Sequence[float],
+    n_resamples: int = N_RESAMPLES,
+    seed: int = SEED,
+    ci: float = 0.95,
+) -> dict[str, float]:
+    """Return point estimate + percentile CI for the mean of per-query values.
+
+    Resamples videos with replacement (queries stay grouped inside their video).
+    """
+    if len(records) != len(values):
+        raise ValueError("records and values must have equal length")
+    if not records:
+        return {"point": 0.0, "ci_lo": 0.0, "ci_hi": 0.0}
+    array = np.asarray(values, dtype=float)
+    videos, vid_indices = _video_indices(records)
+    n_videos = len(videos)
+    rng = np.random.default_rng(seed)
+
+    boot: list[float] = []
+    for _ in range(n_resamples):
+        chosen = rng.choice(videos, size=n_videos, replace=True)
+        total = 0.0
+        count = 0
+        for video in chosen:
+            idx = vid_indices[video]
+            total += float(array[idx].sum())
+            count += len(idx)
+        boot.append(total / count if count else 0.0)
+
+    alpha = (1.0 - ci) / 2.0
+    boot_arr = np.asarray(boot, dtype=float)
+    return {
+        "point": float(array.mean()),
+        "ci_lo": float(np.percentile(boot_arr, alpha * 100.0)),
+        "ci_hi": float(np.percentile(boot_arr, (1.0 - alpha) * 100.0)),
+    }

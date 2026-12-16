@@ -5,7 +5,7 @@ import numpy as np
 import pytest
 
 import src.pipeline as pipeline
-from src.localize import locate, smooth, temporal_iou
+from src.localize import locate, mean_curves, smooth, temporal_iou
 
 # locate defaults for tests: 1 fps, ratio 0.5, no length limits.
 DEFAULTS = dict(fps=1.0, threshold_ratio=0.5, top_k=3, nms_iou=0.5, min_len=0.0, max_len=1000.0)
@@ -38,6 +38,17 @@ def test_smooth_window_one_and_invalid() -> None:
     assert np.allclose(smooth(scores, 1), scores)
     with pytest.raises(ValueError):
         smooth(scores, 0)
+
+
+def test_mean_curves_averages_and_validates() -> None:
+    out = mean_curves([[1.0, 0.0], [0.0, 1.0]])
+    assert np.allclose(out, [0.5, 0.5])
+    assert out.dtype == np.float32
+    assert np.allclose(mean_curves([[2.0, 4.0]]), [2.0, 4.0])
+    with pytest.raises(ValueError):
+        mean_curves([])
+    with pytest.raises(ValueError):
+        mean_curves([[1.0, 2.0], [1.0]])
 
 
 def test_temporal_iou_cases() -> None:

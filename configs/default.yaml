@@ -20,3 +20,9 @@ detector_conf: 0.25
 detector_imgsz: 320
 max_crops_per_frame: 5
 use_background_subtraction: false
+# E6 larger SigLIP variant (off in baseline; download needs approval).
+use_larger_model: false
+large_model: google/siglip-so400m-patch14-384
+large_model_batch_size: 8
+# E7 query shortening: null (off), "first_clause" or "mean_clauses".
+query_shortening: null

@@ -7,3 +7,20 @@ __pycache__/
 *.egg-info/
 .env
 .freebuff/
+
+# Agent/tooling instructions (local only)
+AGENTS.md
+CLAUDE.md
+
+# Project docs not needed in repo
+docs/goals.md
+docs/rules.md
+
+# Generated results, logs, datasets
+results/
+*.log
+data/datasets/
+*.zip
+*.mp4
+*.avi
+*.mkv

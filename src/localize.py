@@ -26,6 +26,19 @@ def smooth(scores: Sequence[float], window: int) -> np.ndarray:
     return np.convolve(padded, kernel, mode="valid").astype(np.float32)
 
 
+def mean_curves(curves: Sequence[Sequence[float]]) -> np.ndarray:
+    """Average several score curves of equal length (E7 mean-clauses variant)."""
+    if not curves:
+        raise ValueError("at least one curve is required")
+    arrays = [np.asarray(curve, dtype=np.float32) for curve in curves]
+    if any(array.ndim != 1 for array in arrays):
+        raise ValueError("curves must be one-dimensional")
+    length = arrays[0].shape[0]
+    if any(array.shape[0] != length for array in arrays):
+        raise ValueError("all curves must have the same length")
+    return np.mean(np.stack(arrays, axis=0), axis=0).astype(np.float32)
+
+
 def temporal_iou(
     a_start: float, a_end: float, b_start: float, b_end: float
 ) -> float:

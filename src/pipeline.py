@@ -13,9 +13,12 @@ from src.embed import (
     detect_crops,
     embed_images,
     embed_text,
+    first_clause,
+    model_for_config,
+    split_clauses,
     tile_image,
 )
-from src.localize import locate, smooth
+from src.localize import locate, mean_curves, smooth
 from src.motion import gate_frames
 from src.video_io import sample_frames
 
@@ -57,8 +60,9 @@ def file_sha256(path: str | Path) -> str:
 def cache_key(video_hash: str, config: dict[str, Any]) -> str:
     """Return a cache key from the video hash and embedding-related config."""
     payload = {"video_hash": video_hash}
+    model_name = model_for_config(config)[0]
     for key in _CACHE_CONFIG_KEYS:
-        payload[key] = config[key]
+        payload[key] = model_name if key == "model" else config[key]
     encoded = json.dumps(payload, sort_keys=True).encode("utf-8")
     return hashlib.sha256(encoded).hexdigest()[:16]
 
@@ -139,7 +143,8 @@ def _tile_embeddings(
     tiles = [tile for frame in frames for tile in tile_image(frame)]
     if not tiles:
         return np.zeros((0, 4, dim), dtype=np.float32)
-    embedded = embed_images(tiles, str(config["model"]), int(config["batch_size"]))
+    model_name, batch_size = model_for_config(config)
+    embedded = embed_images(tiles, model_name, batch_size)
     return embedded.reshape(len(frames), 4, -1)
 
 
@@ -162,7 +167,8 @@ def _crop_embeddings(
             frame_indices.append(index)
     if not crops:
         return np.zeros((0, 0), dtype=np.float32), np.zeros((0,), dtype=np.int64)
-    embedded = embed_images(crops, str(config["model"]), int(config["batch_size"]))
+    model_name, batch_size = model_for_config(config)
+    embedded = embed_images(crops, model_name, batch_size)
     return embedded, np.array(frame_indices, dtype=np.int64)
 
 
@@ -192,9 +198,8 @@ def index(video_path: str, config: dict[str, Any]) -> dict[str, Any]:
     else:
         kept_indices = np.arange(len(frames), dtype=np.int64)
         kept_frames = frames
-    embeddings = embed_images(
-        kept_frames, str(config["model"]), int(config["batch_size"])
-    )
+    model_name, batch_size = model_for_config(config)
+    embeddings = embed_images(kept_frames, model_name, batch_size)
     indexed: dict[str, Any] = {
         "embeddings": embeddings,
         "timestamps": timestamps,
@@ -215,37 +220,57 @@ def index(video_path: str, config: dict[str, Any]) -> dict[str, Any]:
     return indexed
 
 
+def _query_embeddings(query: str, config: dict[str, Any]) -> list[np.ndarray]:
+    """Return one text embedding per query clause (E7 query shortening)."""
+    mode = config.get("query_shortening")
+    if mode in (None, False, "", "none"):
+        texts = [query]
+    elif mode == "first_clause":
+        texts = [first_clause(query)]
+    elif mode == "mean_clauses":
+        texts = split_clauses(query) or [query]
+    else:
+        raise ValueError(f"unknown query_shortening mode: {mode}")
+    model_name = model_for_config(config)[0]
+    template = config.get("prompt_template")
+    return [embed_text(text, model_name, template=template) for text in texts]
+
+
 def score_curve(video_path: str, query: str, config: dict[str, Any]) -> np.ndarray:
     """Return a per-timestamp similarity array for ``query`` on ``video_path``.
 
     Applies the enabled experiment flags (tiling, detector crops, background
-    subtraction, prompt template). Scores of kept frames are held over gated
-    (dropped) frames.
+    subtraction, prompt template, query shortening). Scores of kept frames are
+    held over gated (dropped) frames.
     """
     indexed = index(video_path, config)
-    text_embedding = embed_text(
-        query, str(config["model"]), template=config["prompt_template"]
-    )
+    text_embeddings = _query_embeddings(query, config)
     frame_embeddings = indexed["embeddings"]
     if config["use_background_subtraction"]:
         frame_embeddings = background_subtract(frame_embeddings)
-    kept_scores = frame_embeddings @ text_embedding
-    if config["use_tiling"]:
-        tile_embeddings = indexed["tile_embeddings"]
-        if len(tile_embeddings):
-            tile_scores = np.max(tile_embeddings @ text_embedding, axis=1)
-            kept_scores = np.maximum(kept_scores, tile_scores)
-    if config["use_detector_crops"]:
-        crop_embeddings = indexed["crop_embeddings"]
-        if len(crop_embeddings):
-            crop_scores = crop_embeddings @ text_embedding
-            frame_max = np.full(len(kept_scores), -np.inf, dtype=np.float32)
-            np.maximum.at(frame_max, indexed["crop_frame_indices"], crop_scores)
-            has_crops = np.isfinite(frame_max)
-            kept_scores = kept_scores.copy()
-            kept_scores[has_crops] = np.maximum(
-                kept_scores[has_crops], frame_max[has_crops]
-            )
+    curves: list[np.ndarray] = []
+    for text_embedding in text_embeddings:
+        kept_scores = frame_embeddings @ text_embedding
+        if config["use_tiling"]:
+            tile_embeddings = indexed["tile_embeddings"]
+            if len(tile_embeddings):
+                tile_scores = np.max(tile_embeddings @ text_embedding, axis=1)
+                kept_scores = np.maximum(kept_scores, tile_scores)
+        if config["use_detector_crops"]:
+            crop_embeddings = indexed["crop_embeddings"]
+            if len(crop_embeddings):
+                crop_scores = crop_embeddings @ text_embedding
+                frame_max = np.full(len(kept_scores), -np.inf, dtype=np.float32)
+                np.maximum.at(
+                    frame_max, indexed["crop_frame_indices"], crop_scores
+                )
+                has_crops = np.isfinite(frame_max)
+                kept_scores = kept_scores.copy()
+                kept_scores[has_crops] = np.maximum(
+                    kept_scores[has_crops], frame_max[has_crops]
+                )
+        curves.append(kept_scores)
+    kept_scores = curves[0] if len(curves) == 1 else mean_curves(curves)
     return hold_scores(
         indexed["kept_indices"], kept_scores, len(indexed["timestamps"])
     )

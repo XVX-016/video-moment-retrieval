@@ -3,7 +3,7 @@ from __future__ import annotations
 
 import numpy as np
 
-from src.bootstrap import cluster_bootstrap, paired_bootstrap
+from src.bootstrap import cluster_bootstrap, cluster_bootstrap_mean, paired_bootstrap
 
 
 def _records():
@@ -48,6 +48,23 @@ def test_perfect_predictions_known_interval():
         assert ci[metric]["point"] == 1.0
         assert ci[metric]["ci_lo"] == 1.0
         assert ci[metric]["ci_hi"] == 1.0
+
+
+def test_cluster_bootstrap_mean_known_values():
+    records = _records()
+    values = [1.0, 1.0, 1.0, 0.0, 0.0, 0.0]
+    a = cluster_bootstrap_mean(records, values, n_resamples=200, seed=5)
+    b = cluster_bootstrap_mean(records, values, n_resamples=200, seed=5)
+    assert a == b
+    assert a["point"] == 0.5
+    assert 0.0 <= a["ci_lo"] <= a["point"] <= a["ci_hi"] <= 1.0
+
+
+def test_cluster_bootstrap_mean_single_video_collapses():
+    records = [r for r in _records() if r["video"] == "a.mp4"]
+    result = cluster_bootstrap_mean(records, [1.0, 0.0, 1.0], n_resamples=100, seed=1)
+    assert result["point"] == 2 / 3
+    assert result["ci_lo"] == result["point"] == result["ci_hi"]
 
 
 def test_paired_reproducibility():
